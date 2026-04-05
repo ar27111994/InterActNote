@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - Android Tablet Layout Dark</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#BDBDBD",
+              "on-secondary-container": "#000000",
+              "tertiary-fixed-dim": "#ffb86f",
+              "secondary-fixed-dim": "#44d8f1",
+              "outline": "#717881",
+              "surface-variant": "#2A2A2A",
+              "background": "#121212",
+              "surface-container-highest": "#454545",
+              "on-error": "#ffffff",
+              "surface-bright": "#3E3E3E",
+              "tertiary": "#764400",
+              "on-tertiary-fixed": "#2c1600",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#3E3E3E",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#cfe5ff",
+              "tertiary-container": "#985900",
+              "on-primary-container": "#FFFFFF",
+              "on-secondary": "#000000",
+              "on-primary-fixed": "#001d34",
+              "primary-container": "#1B6CA8",
+              "error": "#CF6679",
+              "surface-container-low": "#252525",
+              "surface-container-high": "#333333",
+              "on-background": "#FFFFFF",
+              "surface-container": "#2A2A2A",
+              "primary-fixed-dim": "#9acbff",
+              "tertiary-fixed": "#ffdcbe",
+              "error-container": "#ffdad6",
+              "surface-tint": "#1B6CA8",
+              "surface": "#1E1E1E",
+              "on-secondary-fixed": "#001f25",
+              "secondary-fixed": "#a1efff",
+              "surface-container-lowest": "#1E1E1E",
+              "on-secondary-fixed-variant": "#004e59",
+              "inverse-primary": "#9acbff",
+              "on-primary-fixed-variant": "#004a78",
+              "primary": "#1B6CA8",
+              "on-tertiary-container": "#ffe3cb",
+              "on-primary": "#FFFFFF",
+              "secondary-container": "#00BCD4",
+              "on-tertiary-fixed-variant": "#693c00",
+              "inverse-on-surface": "#121212",
+              "secondary": "#00BCD4",
+              "on-surface": "#FFFFFF",
+              "surface-dim": "#121212",
+              "inverse-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .filled-icon {
+        font-variation-settings: 'FILL' 1;
+      }
+      .notepad-lines {
+        background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(255, 255, 255, 0.05) 31px, rgba(255, 255, 255, 0.05) 32px);
+        background-size: 100% 32px;
+        line-height: 32px;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3E3E3E;
+        border-radius: 10px;
+      }
+      .glass-card {
+        background: rgba(30, 30, 30, 0.7);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+<style>
+      body {
+        min-height: max(884px, 100dvh);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-hidden">
+<!-- Sidebar Navigation Rail -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-screen p-6 overflow-y-auto bg-surface-container-low w-20 lg:w-80 border-r border-outline-variant/10 z-50">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 bg-secondary rounded-xl flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined filled-icon">auto_awesome</span>
+</div>
+<span class="text-on-surface font-headline font-bold text-2xl tracking-tight">InterActNote</span>
+</div>
+<nav class="flex-1 space-y-2">
+<div class="bg-secondary text-on-secondary rounded-lg font-bold flex items-center gap-4 px-4 py-3 cursor-pointer tap-highlight-transparent transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body text-sm">Recent Notes</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-4 px-4 py-3 cursor-pointer rounded-lg tap-highlight-transparent transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-body text-sm">Star Relationships</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-4 px-4 py-3 cursor-pointer rounded-lg tap-highlight-transparent transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-body text-sm">Drafts</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-4 px-4 py-3 cursor-pointer rounded-lg tap-highlight-transparent transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="archive">archive</span>
+<span class="font-body text-sm">Archived</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-4 px-4 py-3 cursor-pointer rounded-lg tap-highlight-transparent transition-transform duration-200 hover:translate-x-1">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+<span class="font-body text-sm">Trash</span>
+</div>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/20 flex items-center gap-4">
+<img alt="Alex Sterling profile portrait" class="w-12 h-12 rounded-full border border-outline-variant/30 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD90jJ8h00Dc38Enh0y94j0mAAZONPiwoxbiVAKcAyGaxisF10g7ruzDpzInx5G8W8V_BJKw4uBui_6PdMq0xTE4JycFGsU6oJjJnD-ZMLq_eIH3HbI_XWm3CgVTCBck7dCEKwPbBqUjwPUU1Im6d1DvWYWA1W0ix3BI3OAueTjnZangP5SeFLg2cY-ifSRDPXfIDHM5z7cS0j2ZSOCwdKeVocRiZrJkcrrZbvStfCCPtJ2GDnQ3Ej0jKlpAJW5uoqYW9DsStL9gnVH"/>
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-sm">Alex Sterling</span>
+<span class="text-xs text-secondary font-medium uppercase tracking-tighter">Premium Tier</span>
+</div>
+<span class="material-symbols-outlined text-secondary ml-auto" data-icon="verified">verified</span>
+</div>
+</aside>
+<!-- Main Container: Two-Pane Layout -->
+<main class="lg:ml-80 h-screen flex flex-row overflow-hidden">
+<!-- Left Pane: Recent Notes List -->
+<section class="w-full md:w-[380px] lg:w-[420px] h-full bg-surface-container-lowest flex flex-col border-r border-outline-variant/10">
+<!-- Header for Left Pane -->
+<header class="p-6">
+<h1 class="font-headline text-2xl font-bold text-secondary tracking-tight">Recent Notes</h1>
+<div class="mt-4 flex items-center bg-surface-container-low rounded-xl px-4 py-3 shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full font-body placeholder-on-surface-variant/50 text-on-surface" placeholder="Search insights..." type="text"/>
+</div>
+</header>
+<!-- Scrollable Notes List -->
+<div class="flex-1 overflow-y-auto px-4 space-y-3 pb-24">
+<!-- Pinned Note Card -->
+<div class="p-5 rounded-xl bg-surface-container border border-secondary/30 shadow-lg shadow-black/20 relative cursor-pointer group active:scale-[0.98] transition-all">
+<div class="absolute top-4 right-4 text-secondary">
+<span class="material-symbols-outlined filled-icon text-[20px]" data-icon="keep">keep</span>
+</div>
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">JD</div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Julianna Drago</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Strategic Partner</p>
+</div>
+</div>
+<p class="text-sm font-medium text-on-surface-variant line-clamp-2">Discussed the Q4 roadmap and potential acquisition targets in the biotech sector...</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] bg-secondary/20 text-secondary px-2 py-0.5 rounded font-bold uppercase tracking-wider">Strategy</span>
+<span class="text-[10px] text-outline ml-auto">2 hours ago</span>
+</div>
+</div>
+<!-- Regular Note Items -->
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold">MK</div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Marcus Kovac</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Lead Architect</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2">Feedback on the neural engine performance. He suggested moving to a serverless architecture...</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] bg-primary/20 text-on-surface px-2 py-0.5 rounded font-bold uppercase tracking-wider">Technical</span>
+<span class="text-[10px] text-outline ml-auto">Oct 24</span>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-bold">SL</div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Sarah Linn</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Investor</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2">Check in regarding the Series B round. Sarah is looking for updated traction metrics...</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="text-[10px] bg-tertiary/20 text-on-surface px-2 py-0.5 rounded font-bold uppercase tracking-wider">Fundraising</span>
+<span class="text-[10px] text-outline ml-auto">Oct 22</span>
+</div>
+</div>
+<div class="p-5 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group border border-outline-variant/5">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-bold">BT</div>
+<div>
+<h3 class="font-bold text-on-surface text-sm">Brian Tan</h3>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold">Family</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant line-clamp-2">Planning for the annual retreat. Needs confirmed dates by next Tuesday...</p>
+<div class="mt-4 flex items-center gap-2 text-outline">
+<span class="text-[10px] text-outline ml-auto">Oct 21</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Note Editor -->
+<section class="flex-1 h-full bg-background flex flex-col overflow-hidden relative">
+<!-- Editor Top Bar -->
+<header class="h-20 px-8 flex items-center justify-between border-b border-outline-variant/10 bg-surface/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Julianna Drago contact photo" class="w-10 h-10 rounded-full border-2 border-secondary object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxKZ23UEZ6_QBSG2Q9D112pZUoi1eBoZtOBUS0UzEKtxgAiK5rglcrUN0RhCHbGjeyzvfm0S_7TPPhL5DB_xmuGIuSf2QgCxM7VVepoUXan0hsN4ZdhLEMKCSpoRgsShLbMIFyTFRq4MI-fCtaZu053qvSvLmujbtrKCVJ_gNxSkIN8x849lYWwuV6VcYcOobZHB_SmU8R8WDwg_7xjx98LGnx4-TDoTDE7t3-BQc9yvMro1kLMtUSTMLpL1hbYZUNiBMVkIUtTJbq"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-secondary rounded-full border-2 border-background flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary text-[8px]" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline font-bold text-lg text-on-surface">Julianna Drago</h2>
+<p class="text-xs text-secondary font-medium tracking-tight">Active Relationship • High Priority</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+<button class="ml-4 flex items-center gap-2 px-6 py-2.5 bg-secondary text-on-secondary rounded-xl font-bold shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+<span class="text-sm">Finalize Note</span>
+</button>
+</div>
+</header>
+<!-- Lined Notepad Editor -->
+<div class="flex-1 overflow-y-auto p-12">
+<div class="max-w-4xl mx-auto">
+<!-- Note Meta Header -->
+<div class="mb-10 flex items-baseline justify-between border-b-2 border-secondary pb-4">
+<div class="flex-1">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-headline text-3xl font-bold text-on-surface placeholder-outline-variant" placeholder="Note Title" type="text" value="Q4 Strategic Alignment &amp; Acquisition Targets"/>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-bold text-outline uppercase tracking-[0.2em]">Session ID: #772-B</p>
+<p class="text-xs font-medium text-secondary">October 26, 2023 • 14:30 PM</p>
+</div>
+</div>
+<!-- The Lined Paper Content -->
+<div class="notepad-lines min-h-[500px] text-on-surface-variant font-body focus:outline-none" contenteditable="true">
+                        Julianna mentioned that the Q4 budget has been finalized with a 15% surplus for R&amp;D.<br/>
+                        Key focus areas for the upcoming quarter:<br/>
+                        1. Consolidation of the Pacific Northwest territory.<br/>
+                        2. Identification of 3-5 sub-$10M biotech firms with active patent portfolios.<br/>
+                        3. Initial talks with the Zurich team regarding the cross-border merger.<br/><br/>
+                        Julianna's personal update: She is taking her sabbatical in January. Need to ensure the handover happens before the Christmas break.<br/><br/>
+                        The next meeting is scheduled for Nov 5th at the Menlo Park office.<br/>
+                        Action items: Prepare the P&amp;L reports for the last three quarters and draft the non-disclosure agreement for 'Project Phoenix'.
+                    </div>
+<!-- Context Card -->
+<div class="mt-12 p-6 rounded-2xl bg-surface-container border border-outline-variant/20 shadow-xl flex items-center gap-6">
+<div class="w-12 h-12 bg-secondary/10 text-secondary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm text-on-surface">Concierge Insight</h4>
+<p class="text-xs text-on-surface-variant">Julianna's birthday is in 3 days. Send a congratulatory message regarding the Zurich merger at the same time.</p>
+</div>
+<button class="bg-secondary text-on-secondary text-[10px] font-extrabold uppercase tracking-widest px-4 py-2 rounded-lg shadow-md shadow-secondary/20 hover:opacity-90 transition-opacity">Schedule Task</button>
+</div>
+</div>
+</div>
+<!-- Editor Formatting Bar -->
+<div class="h-14 bg-surface-container border-t border-outline-variant/10 px-8 flex items-center gap-6 text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="format_bold">format_bold</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="format_italic">format_italic</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="format_list_bulleted">format_list_bulleted</span>
+</div>
+<div class="h-6 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="attach_file">attach_file</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="mic">mic</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="image">image</span>
+</div>
+<div class="ml-auto flex items-center gap-4">
+<span class="text-[10px] font-bold text-outline uppercase tracking-wider">Words: 142</span>
+<span class="text-[10px] font-bold text-secondary uppercase tracking-wider flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Cloud Synced
+                    </span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-16 h-16 rounded-2xl bg-secondary text-on-secondary shadow-2xl shadow-secondary/40 flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+<!-- Background Decorative Elements -->
+<div class="fixed top-40 -right-20 w-80 h-80 bg-primary/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="fixed bottom-20 -left-20 w-60 h-60 bg-secondary/5 rounded-full blur-[80px] pointer-events-none z-0"></div>
+</body></html>

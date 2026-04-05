@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - New Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#c0c7d1",
+                        "surface": "#1e1e1e",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1b6ca8",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#a1efff",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "secondary-container": "#58e6ff",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#006573",
+                        "inverse-primary": "#9acbff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#f1f1f1",
+                        "surface-container-highest": "#333333",
+                        "surface-variant": "#414750",
+                        "secondary-fixed-dim": "#44d8f1",
+                        "tertiary": "#764400",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-primary-container": "#d9e9ff",
+                        "on-primary-fixed-variant": "#004a78",
+                        "surface-bright": "#2a2a2a",
+                        "surface-container-low": "#181818",
+                        "on-secondary-fixed": "#001f25",
+                        "primary-fixed": "#cfe5ff",
+                        "on-surface": "#f1f1f1",
+                        "inverse-on-surface": "#1a1c1c",
+                        "tertiary-fixed": "#ffdcbe",
+                        "inverse-surface": "#f1f1f1",
+                        "outline": "#8b9199",
+                        "error": "#ffb4ab",
+                        "background": "#121212",
+                        "surface-dim": "#141414",
+                        "on-surface-variant": "#c0c7d1",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed-dim": "#9acbff",
+                        "primary": "#005387",
+                        "surface-container-high": "#282828",
+                        "on-tertiary-container": "#ffe3cb",
+                        "secondary": "#00bcd4",
+                        "surface-tint": "#9acbff",
+                        "tertiary-container": "#985900",
+                        "surface-container-lowest": "#000000",
+                        "on-primary-fixed": "#001d34",
+                        "error-container": "#93000a",
+                        "surface-container": "#212121",
+                        "on-tertiary-fixed-variant": "#693c00"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-focus {
+            background-image: linear-gradient(to right, #00bcd4, #00bcd4);
+            background-size: 0% 2px;
+            background-repeat: no-repeat;
+            background-position: bottom center;
+            transition: background-size 0.3s ease;
+        }
+        .form-input-focus:focus-within {
+            background-size: 100% 2px;
+        }
+        .glass-panel {
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .editorial-line {
+            background: linear-gradient(90deg, transparent, rgba(192, 199, 209, 0.1), transparent);
+            height: 1px;
+            width: 100%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-secondary/30">
+<!-- TopAppBar Shared Component Logic -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface dark:bg-slate-900/80 backdrop-blur-md flex justify-between items-center px-6 py-4">
+<button class="text-on-surface-variant font-headline font-bold text-lg hover:text-on-surface transition-colors active:scale-95 duration-200 px-2 py-1 rounded-lg">
+            Cancel
+        </button>
+<h1 class="text-on-surface font-headline font-bold text-lg">New Contact</h1>
+<button class="flex items-center gap-2 px-4 py-1.5 bg-secondary text-on-secondary font-headline font-bold text-sm rounded-full shadow-lg shadow-secondary/20 hover:bg-secondary/90 transition-all active:scale-95 duration-200">
+<span class="material-symbols-outlined text-lg" data-icon="check">check</span>
+            Saved
+        </button>
+</header>
+<main class="pt-24 pb-32 px-4 max-w-2xl mx-auto space-y-10">
+<!-- Profile Photo Section -->
+<section class="relative flex flex-col items-center justify-center py-8">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-outline-variant/20 bg-surface flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant" data-icon="person">person</span>
+</div>
+<button class="absolute bottom-0 right-0 bg-secondary text-on-secondary w-10 h-10 rounded-full flex items-center justify-center shadow-lg active:scale-90 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="add_a_photo">add_a_photo</span>
+</button>
+</div>
+<p class="mt-4 font-label text-[11px] uppercase tracking-[0.1em] text-on-surface-variant">Add Profile Picture</p>
+</section>
+<!-- Form Layout -->
+<section class="space-y-6">
+<!-- Full Name -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-widest text-secondary mb-1">Full Name</label>
+<div class="bg-surface rounded-t-lg px-4 py-3 form-input-focus border-b-2 border-outline-variant/10 flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant/50 mr-3 text-lg" data-icon="person_edit">person_edit</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface text-lg font-headline placeholder:text-on-surface-variant/30" placeholder="e.g. Julianne Sterling" type="text"/>
+</div>
+</div>
+<!-- Grid for Phone & Email -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Phone Number</label>
+<div class="bg-surface rounded-t-lg px-4 py-3 form-input-focus border-b-2 border-outline-variant/10 flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant/50 mr-3 text-lg" data-icon="call">call</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body placeholder:text-on-surface-variant/30" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Email Address</label>
+<div class="bg-surface rounded-t-lg px-4 py-3 form-input-focus border-b-2 border-outline-variant/10 flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant/50 mr-3 text-lg" data-icon="mail">mail</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body placeholder:text-on-surface-variant/30" placeholder="julianne@interact.com" type="email"/>
+</div>
+</div>
+</div>
+<!-- Company Section -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Company</label>
+<div class="bg-surface rounded-t-lg px-4 py-3 form-input-focus border-b-2 border-outline-variant/10 flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant/50 mr-3 text-lg" data-icon="corporate_fare">corporate_fare</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-on-surface font-body placeholder:text-on-surface-variant/30" placeholder="InterAct Industries" type="text"/>
+</div>
+</div>
+<!-- Tags Section -->
+<div class="pt-4">
+<div class="flex items-center justify-between mb-4">
+<label class="block font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Relationship Tags</label>
+<button class="text-secondary text-[11px] font-semibold flex items-center gap-1 hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-xs" data-icon="tune">tune</span> Manage
+                    </button>
+</div>
+<div class="flex flex-wrap gap-2">
+<!-- Active Tag -->
+<span class="bg-secondary/20 text-secondary border border-secondary/30 px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 cursor-pointer hover:bg-secondary/30 transition-all">
+                        VIP <span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</span>
+<!-- Suggested Tags -->
+<span class="bg-surface-container-highest/50 text-on-surface-variant/80 border border-white/5 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-surface-variant hover:text-on-surface transition-all active:scale-95">
+                        Client
+                    </span>
+<span class="bg-surface-container-highest/50 text-on-surface-variant/80 border border-white/5 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-surface-variant hover:text-on-surface transition-all active:scale-95">
+                        Design
+                    </span>
+<span class="bg-surface-container-highest/50 text-on-surface-variant/80 border border-white/5 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-surface-variant hover:text-on-surface transition-all active:scale-95">
+                        Urgent
+                    </span>
+<span class="bg-surface-container-highest/50 text-on-surface-variant/80 border border-white/5 px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer hover:bg-surface-variant hover:text-on-surface transition-all active:scale-95">
+                        Conference
+                    </span>
+<!-- Add Button -->
+<button class="w-8 h-8 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary hover:bg-secondary/5 transition-all active:scale-90">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Notepad Section -->
+<section class="glass-panel rounded-xl p-6 border border-white/5 shadow-2xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="edit_note">edit_note</span>
+<h3 class="font-headline font-medium text-on-surface">Initial Context</h3>
+</div>
+<div class="relative">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-on-surface-variant text-sm leading-8 font-body placeholder:text-on-surface-variant/20 resize-none" placeholder="Briefly describe how you met or key relationship notes..." rows="4" style="background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.05) 31px, rgba(192, 199, 209, 0.05) 32px); background-size: 100% 32px;"></textarea>
+</div>
+</section>
+</main>
+</body></html>

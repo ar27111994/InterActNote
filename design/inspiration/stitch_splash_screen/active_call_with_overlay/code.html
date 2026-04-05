@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c0c7d1",
+              "on-primary-container": "#d9e9ff",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary": "#006876",
+              "surface-container": "#eeeeee",
+              "inverse-primary": "#9acbff",
+              "inverse-surface": "#2f3131",
+              "surface-bright": "#f9f9f9",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "on-secondary-fixed-variant": "#004e59",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#9acbff",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#693c00",
+              "primary-container": "#1b6ca8",
+              "on-primary-fixed": "#001d34",
+              "on-background": "#1a1c1c",
+              "surface": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-container": "#ffe3cb",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#ffdcbe",
+              "tertiary-container": "#985900",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#006573",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#764400",
+              "on-secondary-fixed": "#001f25",
+              "on-primary-fixed-variant": "#004a78",
+              "background": "#f9f9f9",
+              "secondary-container": "#58e6ff",
+              "surface-container-low": "#f3f3f3",
+              "on-surface-variant": "#414750",
+              "surface-variant": "#e2e2e2",
+              "surface-tint": "#02629e",
+              "secondary-fixed": "#a1efff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#44d8f1",
+              "tertiary-fixed-dim": "#ffb86f",
+              "outline": "#717881",
+              "primary-fixed": "#cfe5ff",
+              "primary": "#005387"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.15) 31px, rgba(192, 199, 209, 0.15) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-inverse-surface font-body text-on-surface antialiased selection:bg-secondary-container">
+<!-- Active Call Main Interface -->
+<main class="relative h-screen w-full flex flex-col items-center justify-between overflow-hidden bg-gradient-to-br from-[#1a1c1c] via-[#001d34] to-[#1a1c1c]">
+<!-- Call Background Graphic (Abstract Tonal Depth) -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[80%] h-[80%] rounded-full bg-primary blur-[120px]"></div>
+<div class="absolute bottom-[-20%] left-[-20%] w-[90%] h-[90%] rounded-full bg-secondary blur-[150px]"></div>
+</div>
+<!-- Top Status -->
+<header class="z-10 mt-16 flex flex-col items-center gap-4 text-center">
+<div class="relative">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-outline-variant/20 p-1">
+<img alt="Alara Aris" class="w-full h-full object-cover rounded-full" data-alt="Professional headshot of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJhrACWlfvS6DqRA3mX7PABKitqbdA2VbN8REj7n9Tb2bIxdSGaXqPdGNkWK1-FUFO4GZX0S246GVszko11dZi0imSgTLISaRNQNvfh6W3TK_gw4O7YVIZfuztK__5y-E0D11VoXRT6CcyKTnpKcqq1xqWiZ8Mtgf6iGQcXqo3aC_0bgF5JaxKiDYFoFxA45TWmbb0b7YRKQ2GYGwQK_eqXG_oBvhwjtmo-DCldb3CWlFRO53HUNcAzSMnMPLwaTSjKPHzobx9hDUg"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-secondary w-8 h-8 rounded-full flex items-center justify-center border-2 border-inverse-surface">
+<span class="material-symbols-outlined text-white text-lg">call</span>
+</div>
+</div>
+<div>
+<h1 class="font-headline text-3xl font-bold tracking-tight text-white mb-1">Alara Aris</h1>
+<p class="font-label text-sm uppercase tracking-widest text-primary-fixed-dim/70">04:12 • Active Call</p>
+</div>
+</header>
+<!-- Call Controls (Bottom) -->
+<footer class="z-10 mb-20 flex items-center gap-8">
+<button class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="mic_off">mic_off</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-error flex items-center justify-center text-white shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined text-4xl" data-icon="call_end">call_end</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined" data-icon="volume_up">volume_up</span>
+</button>
+</footer>
+<!-- INTERACTNOTE OVERLAY CARD -->
+<div class="absolute inset-x-0 bottom-0 z-50 flex justify-center pb-12 px-5">
+<div class="w-full max-w-md bg-surface-container-lowest/90 glass-panel rounded-[2rem] shadow-[0_8px_48px_rgba(0,0,0,0.3)] flex flex-col overflow-hidden border border-white/20">
+<!-- Draggable Handle -->
+<div class="w-full flex justify-center pt-3 pb-1">
+<div class="w-12 h-1.5 bg-outline-variant/40 rounded-full"></div>
+</div>
+<!-- Overlay Header -->
+<div class="px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<img alt="Alara Aris Small" class="w-10 h-10 rounded-full object-cover ring-1 ring-outline-variant/20" data-alt="Small thumbnail of Alara Aris" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJQrrvJ5xLNrv4upMUsXKI8AVK-Z8TiceUVmHJTXsyTmCHQBDOnZ2TsjZiBriL_EoRFFzEuAPCw4F1GvS-74HOFsH-qoHID9Z-qEivfwyb7T9PXD55Qb6GMH_kECowPU-4c2Ope9YAuI8Cjv9D-eKH62peAZ-exqwflTvG_pMV5XFKl9TsHxUhlbZNTe5OmN72KsauBb2SVIExyHhDCcCzCyjuIvQ3tMo5vmmOHCzfGy41hZ2gMuqIo_KnDWX8UFRtt9yJwx0RMSbW"/>
+<div>
+<h2 class="font-headline font-bold text-on-surface">Alara Aris</h2>
+<p class="font-label text-[10px] uppercase tracking-tighter text-on-surface-variant font-semibold">InterActNote Active</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-on-surface-variant hover:text-secondary transition-colors" title="Add Note">
+<span class="material-symbols-outlined" data-icon="note_add">note_add</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-error transition-colors" title="Record">
+<span class="material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors" title="Close">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- Lined Notepad Body -->
+<div class="px-6 py-2">
+<div class="notepad-lines min-h-[160px] font-body text-on-surface-variant text-[15px] italic">
+                        Discussed the Q3 Design Sprint timeline. Alara requested a focus on the new onboarding flow. We need to finalize the visual tokens for the "Concierge" theme by Friday. She also mentioned the need for high-end editorial textures in the contact list views.
+                    </div>
+</div>
+<!-- Footer Metadata -->
+<div class="px-6 pt-2 pb-4 flex flex-col items-center gap-4">
+<div class="w-full flex items-center justify-between">
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant font-medium">October 24, 2023 • 14:02</span>
+<div class="flex gap-1.5">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant/40"></div>
+</div>
+</div>
+<!-- Actions Bar -->
+<div class="w-full grid grid-cols-3 gap-3">
+<button class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="edit">edit</span>
+<span class="font-label text-xs font-semibold">Edit</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="visibility_off">visibility_off</span>
+<span class="font-label text-xs font-semibold">Deactivate</span>
+</button>
+<button class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-xl group-hover:scale-110 transition-transform" data-icon="notifications">notifications</span>
+<span class="font-label text-xs font-semibold">Reminder</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Suppressed Nav Shell Content (As per mandate, hidden for transactional/call focus) -->
+<div class="sr-only">
+        Active destination: Calls
+    </div>
+</body></html>

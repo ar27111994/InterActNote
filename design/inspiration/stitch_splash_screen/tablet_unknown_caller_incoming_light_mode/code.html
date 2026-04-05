@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#f1f1f1",
+              "tertiary-fixed": "#ffdcbe",
+              "primary": "#005387",
+              "tertiary-container": "#985900",
+              "surface-tint": "#02629e",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "primary-fixed": "#cfe5ff",
+              "primary-container": "#1b6ca8",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-container": "#ffe3cb",
+              "secondary-container": "#58e6ff",
+              "surface-container-low": "#f3f3f3",
+              "tertiary-fixed-dim": "#ffb86f",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#eeeeee",
+              "on-secondary-fixed": "#001f25",
+              "error": "#ba1a1a",
+              "surface-container-highest": "#e2e2e2",
+              "on-error-container": "#93000a",
+              "on-background": "#1a1c1c",
+              "outline-variant": "#c0c7d1",
+              "secondary-fixed": "#a1efff",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#004e59",
+              "on-surface-variant": "#414750",
+              "primary-fixed-dim": "#9acbff",
+              "on-secondary-container": "#006573",
+              "surface-variant": "#e2e2e2",
+              "surface-container-high": "#e8e8e8",
+              "surface-bright": "#f9f9f9",
+              "outline": "#717881",
+              "background": "#f9f9f9",
+              "surface-dim": "#dadada",
+              "on-tertiary-fixed-variant": "#693c00",
+              "tertiary": "#764400",
+              "inverse-surface": "#2f3131",
+              "inverse-primary": "#9acbff",
+              "on-primary-container": "#d9e9ff",
+              "surface": "#f9f9f9",
+              "secondary-fixed-dim": "#44d8f1",
+              "on-primary-fixed-variant": "#004a78",
+              "secondary": "#006876",
+              "on-primary-fixed": "#001d34"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.15) 31px, rgba(192, 199, 209, 0.15) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden h-screen flex">
+<!-- Left Navigation Rail (SideNavBar) -->
+<nav class="fixed left-0 top-0 h-full z-40 flex flex-col py-6 px-4 bg-slate-50 dark:bg-slate-950 h-screen w-64 border-r-0 font-['Space_Grotesk'] text-sm tracking-tight">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-300">InterActNote</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] text-slate-400">Digital Concierge</p>
+</div>
+<div class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Relationships</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-100/50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold border-r-4 border-blue-700 dark:border-blue-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span>Interactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Notes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<button class="mt-auto bg-primary-container text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined">add</span>
+<span>New Interaction</span>
+</button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 h-screen flex flex-col relative bg-surface">
+<!-- Top App Bar -->
+<header class="flex items-center justify-between px-8 w-full h-16 sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 z-30 font-['Space_Grotesk'] font-medium">
+<div class="flex items-center gap-4">
+<span class="text-xs font-label uppercase tracking-widest text-outline">Active Session</span>
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 rounded-full bg-surface-container border-none text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search contacts..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">help_outline</span>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="User profile avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZI4zJTTZN52PK9A1EwbnQSv3gwFHVR6R3007edsM4mk3N2zBtWXH-TrPso6JuheuKHPoiGCumJnBR2neQXnZ8cwhYZTwUgWiK8LGht1tk1QoWM3UD6GCf-J5Ic2qcXAIvE5wl1iJgdYiR17ABAw9_CpozUrVUWD-aivO48VNPw4Ft3UV1fD_ySg2QhRQg4WnIXgxskz0DjT6cG5o2F1IbhGrDnsA04KygjaEKatisrC83fcuWE8W2yOSXIuDepNVWgQn_SBIQsUnT"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Split Pane View -->
+<div class="flex flex-1 overflow-hidden p-8 gap-8">
+<!-- Left Pane: Intelligence Report -->
+<section class="flex-1 flex flex-col gap-6">
+<div class="flex items-end justify-between">
+<div>
+<h2 class="font-headline text-3xl font-bold tracking-tight text-primary">+1 234 567 8901</h2>
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-wider mt-1">Unknown Incoming Call</p>
+</div>
+<div class="px-3 py-1 rounded bg-error-container text-on-error-container text-[10px] font-bold tracking-widest uppercase">
+                        High Priority
+                    </div>
+</div>
+<!-- Intelligence Card (Bento Style) -->
+<div class="grid grid-cols-2 gap-4 flex-1 content-start">
+<!-- Status Card -->
+<div class="col-span-2 bg-surface-container-lowest p-6 rounded-full shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-3xl">person_off</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold">No prior relationship found</h3>
+<p class="text-sm text-on-surface-variant">Identity verification in progress...</p>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-lg">add_notes</span>
+                            Add Note
+                        </button>
+</div>
+<!-- Meta Data Cards -->
+<div class="bg-surface-container-low p-6 rounded-xl border-b-2 border-primary">
+<span class="text-[10px] font-label font-bold uppercase tracking-widest text-outline block mb-2">Location Data</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<span class="font-headline font-medium">New York, NY</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<span class="text-[10px] font-label font-bold uppercase tracking-widest text-outline block mb-2">Carrier Trust</span>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<span class="font-headline font-medium">Verified Mobile</span>
+</div>
+</div>
+<!-- Notepad Section (Tactile Style) -->
+<div class="col-span-2 mt-4 bg-surface-container-lowest rounded-xl p-8 flex-1 overflow-hidden flex flex-col shadow-sm">
+<div class="flex items-center justify-between mb-4 border-b border-outline-variant/30 pb-4">
+<h4 class="font-headline font-bold text-lg">Quick Context Notes</h4>
+<span class="text-xs text-outline italic">Auto-saving to cloud</span>
+</div>
+<div class="flex-1 notepad-lines text-on-surface-variant font-body">
+                            Start typing details about the caller...
+                        </div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Live Call Status (Glassmorphism Overlay Style) -->
+<section class="w-[420px] flex flex-col gap-6">
+<div class="relative flex-1 bg-gradient-to-br from-primary to-primary-container rounded-full overflow-hidden flex flex-col items-center justify-center text-on-primary p-8">
+<!-- Subtle background texture -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="dots" patternunits="userSpaceOnUse" width="40" x="0" y="0">
+<circle cx="2" cy="2" fill="white" r="1.5"></circle>
+</pattern>
+</defs>
+<rect fill="url(#dots)" height="100%" width="100%"></rect>
+</svg>
+</div>
+<div class="z-10 flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-full border-4 border-white/20 p-2 mb-6">
+<div class="w-full h-full rounded-full bg-white/10 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-6xl text-white">call</span>
+</div>
+</div>
+<div class="mb-12">
+<p class="text-xs uppercase tracking-[0.3em] font-medium opacity-70 mb-2">Live Interaction</p>
+<h2 class="font-headline text-4xl font-bold mb-1 tracking-tighter">Incoming...</h2>
+<p class="text-lg font-light opacity-90">+1 (234) 567-8901</p>
+</div>
+<!-- Call Controls -->
+<div class="flex gap-6 items-center">
+<!-- Decline -->
+<div class="flex flex-col items-center gap-2">
+<button class="w-16 h-16 rounded-full bg-error flex items-center justify-center shadow-lg hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">call_end</span>
+</button>
+<span class="text-xs font-bold uppercase tracking-widest opacity-80">Decline</span>
+</div>
+<!-- Accept -->
+<div class="flex flex-col items-center gap-2">
+<button class="w-20 h-20 rounded-full bg-secondary flex items-center justify-center shadow-xl hover:scale-105 transition-transform border-4 border-white/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<span class="text-sm font-bold uppercase tracking-widest">Accept</span>
+</div>
+<!-- Message -->
+<div class="flex flex-col items-center gap-2">
+<button class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-xl flex items-center justify-center shadow-lg hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</button>
+<span class="text-xs font-bold uppercase tracking-widest opacity-80">Message</span>
+</div>
+</div>
+</div>
+<!-- Transcription Preview Glass Card -->
+<div class="absolute bottom-6 left-6 right-6 glass-card p-4 rounded-xl shadow-2xl border border-white/20">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Live Transcription</span>
+</div>
+<p class="text-primary-container text-sm font-medium italic leading-relaxed">
+                            "Hello, I'm calling regarding the inquiry you made about the..."
+                        </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Floating Draggable Style Handle (Visual Only) -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-outline-variant/30 rounded-full"></div>
+</main>
+</body></html>

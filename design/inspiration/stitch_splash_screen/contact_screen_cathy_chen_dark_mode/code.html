@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Screen - Cathy Chen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#C4C7C8",
+                        "background": "#1A1C1C",
+                        "on-secondary-fixed": "#001f25",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a1efff",
+                        "on-primary-fixed-variant": "#004a78",
+                        "on-primary-container": "#d9e9ff",
+                        "inverse-primary": "#9acbff",
+                        "primary-fixed": "#cfe5ff",
+                        "inverse-surface": "#f1f1f1",
+                        "outline": "#8E9192",
+                        "tertiary-fixed": "#ffdcbe",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#ffe3cb",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#58E6FF",
+                        "outline-variant": "#444748",
+                        "on-primary-fixed": "#001d34",
+                        "on-secondary-container": "#58E6FF",
+                        "tertiary-container": "#985900",
+                        "error": "#ffb4ab",
+                        "primary-container": "#1b6ca8",
+                        "surface-dim": "#111414",
+                        "surface-container-lowest": "#0C0E0E",
+                        "surface-container": "#1D1F1F",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#ffb86f",
+                        "secondary-container": "#004e59",
+                        "surface": "#1A1C1C",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#1A1C1C",
+                        "primary-fixed-dim": "#9acbff",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-surface": "#E2E2E2",
+                        "on-background": "#E2E2E2",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "surface-bright": "#373939",
+                        "surface-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "error-container": "#93000a",
+                        "surface-tint": "#58E6FF",
+                        "surface-container-high": "#282A2A",
+                        "secondary-fixed-dim": "#44d8f1",
+                        "surface-container-low": "#1D1F1F",
+                        "primary": "#58E6FF"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(29, 31, 31, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .notepad-lines {
+            background-image: linear-gradient(rgba(142, 145, 146, 0.1) 1px, transparent 1px);
+            background-size: 100% 2rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary/30">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-[#1A1C1C] h-16 px-4 flex justify-between items-center max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-[#1B6CA8]/20 transition-colors rounded-full active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-[#58E6FF]">arrow_back</span>
+</button>
+<h1 class="font-headline text-xl font-bold tracking-tight text-[#58E6FF]">Contact Screen - Cathy Chen</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-[#1B6CA8]/20 transition-colors rounded-full">
+<span class="material-symbols-outlined text-[#C4C7C8]">star</span>
+</button>
+<button class="p-2 hover:bg-[#1B6CA8]/20 transition-colors rounded-full">
+<span class="material-symbols-outlined text-[#C4C7C8]">more_vert</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-24 px-4 max-w-2xl mx-auto space-y-6">
+<!-- Profile Header Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 bg-surface-container-low rounded-xl p-6 flex items-center gap-6">
+<div class="relative">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant/30">
+<img alt="Cathy Chen Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional Asian woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJzJkBqMCCIAw6ic6CgJphgMh5Xvs3pgrNxW5BRTf-Ph8a37bTgZarmRFbhHiAxkjStrwXmIc1Y3PcVnP44UKNO9GjJcKaVPBARI1VgL9Q0HQNwFicKTtg-Se7LX9wkwUD51_epYr7LivyrslzupLqElz-A9Y3hg-Tdvz-BXh9bkpkQv9QZ74y3ZOp7ziG7gRybQRnbWg1uMNSEk8HopurVZGKzHcG9ujN158pZybG543vDz5ou9hqe_f6KuUHrhJtxbVx1AttdxOU"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary w-6 h-6 rounded-full border-2 border-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[14px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-2xl font-bold text-on-surface">Cathy Chen</h2>
+<p class="text-secondary font-medium tracking-wide text-sm">MOBILE DEVELOPER</p>
+<div class="flex gap-2 mt-3">
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-[10px] font-label uppercase tracking-widest text-on-surface-variant">iOS / SWIFT</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-[10px] font-label uppercase tracking-widest text-on-surface-variant">FLUTTER</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-6 flex flex-col justify-center items-center text-center">
+<span class="text-3xl font-headline font-bold text-secondary">5</span>
+<span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mt-1">Calls Total</span>
+<div class="mt-4 flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center border-2 border-surface-container-high">
+<span class="material-symbols-outlined text-error text-xs">call_missed</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center border-2 border-surface-container-high">
+<span class="material-symbols-outlined text-on-secondary-container text-xs">call</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Quick Actions -->
+<section class="flex justify-between gap-3 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-1 min-w-[80px] py-4 rounded-xl bg-primary-container/20 hover:bg-primary-container/40 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-secondary group-active:scale-90 transition-transform">call</span>
+<span class="text-[10px] font-label uppercase tracking-wider text-secondary">Call</span>
+</button>
+<button class="flex-1 min-w-[80px] py-4 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-on-surface-variant group-active:scale-90 transition-transform">chat</span>
+<span class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Message</span>
+</button>
+<button class="flex-1 min-w-[80px] py-4 rounded-xl bg-surface-container hover:bg-surface-container-high transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined text-on-surface-variant group-active:scale-90 transition-transform">video_call</span>
+<span class="text-[10px] font-label uppercase tracking-wider text-on-surface-variant">Meet</span>
+</button>
+<button class="flex-1 min-w-[80px] py-4 rounded-xl bg-secondary text-on-secondary-fixed hover:opacity-90 transition-all flex flex-col items-center gap-2 group">
+<span class="material-symbols-outlined group-active:scale-90 transition-transform" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="text-[10px] font-label uppercase tracking-wider">Record</span>
+</button>
+</section>
+<!-- Insights Bar -->
+<div class="bg-surface-container-highest/30 rounded-full px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm">analytics</span>
+<span class="text-xs font-medium text-on-surface-variant">Last sync: 2 hours ago</span>
+</div>
+<span class="text-[10px] font-label text-secondary uppercase font-bold">Priority Contact</span>
+</div>
+<!-- Notes Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end px-2">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Technical Syncs</h3>
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">3 Notes</span>
+</div>
+<!-- Note 1: Architecture -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden border-l-4 border-secondary shadow-lg">
+<div class="p-5 notepad-lines">
+<div class="flex justify-between mb-4">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">March 14, 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">push_pin</span>
+</div>
+<p class="text-on-surface leading-8 font-body text-sm">
+                        Discussed the migration of the networking layer to Combine. Cathy suggested a custom middleware for token refreshing. We need to verify the impact on memory leaks in the Profile module.
+                    </p>
+</div>
+</div>
+<!-- Note 2: Recording Entry -->
+<div class="glass-panel rounded-xl p-5 border border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<h4 class="text-sm font-semibold text-on-surface">Audio Memo - Sprint Sync</h4>
+<span class="text-[10px] font-label text-on-surface-variant">03:42</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-secondary h-full w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Note 3: UI/UX Refactor -->
+<div class="bg-surface-container-low rounded-xl p-5 notepad-lines">
+<div class="flex justify-between mb-4">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">March 10, 2024</span>
+</div>
+<p class="text-on-surface leading-8 font-body text-sm">
+                    Reviewed the new Dark Mode implementation. Cathy highlighted that our primary blue (#005387) doesn't meet WCAG AAA on the surface-container-highest backgrounds.
+                </p>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 rounded bg-secondary-container/20 text-secondary text-[10px] font-medium">#accessibility</span>
+<span class="px-2 py-1 rounded bg-secondary-container/20 text-secondary text-[10px] font-medium">#uikit</span>
+</div>
+</div>
+<!-- Note 4: Flutter State Management -->
+<div class="bg-surface-container-low rounded-xl p-5 notepad-lines">
+<div class="flex justify-between mb-4">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">March 05, 2024</span>
+</div>
+<p class="text-on-surface leading-8 font-body text-sm">
+                    Flutter team sync. Decision made to stick with BLoC for complex flows but use Provider for simple state updates. Cathy to document the transition.
+                </p>
+</div>
+</section>
+</main>
+<!-- Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe bg-surface border-t border-[#F3F3F3]/10 z-50 shadow-[0_-4px_16px_rgba(0,83,135,0.04)]">
+<a class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 hover:bg-[#2A2C2C] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#58E6FF]/20 text-[#58E6FF] rounded-xl px-5 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 hover:bg-[#2A2C2C] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 hover:bg-[#2A2C2C] active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase mt-1">Settings</span>
+</a>
+</nav>
+<!-- Contextual Floating Action Button -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-secondary text-on-secondary-fixed rounded-2xl shadow-xl flex items-center justify-center active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

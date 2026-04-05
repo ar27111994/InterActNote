@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-tint": "#9acbff",
+              "on-secondary-fixed-variant": "#a1efff",
+              "inverse-on-surface": "#1a1c1c",
+              "on-tertiary": "#2c1600",
+              "on-primary-fixed": "#cfe5ff",
+              "inverse-primary": "#005387",
+              "surface": "#121212", /* Dark Background #121212 */
+              "secondary": "#44d8f1",
+              "primary-container": "#004a78",
+              "primary": "#9acbff",
+              "inverse-surface": "#f9f9f9",
+              "surface-container-low": "#1e1e1e", /* Dark Surface #1E1E1E */
+              "surface-bright": "#383a3a",
+              "on-tertiary-fixed-variant": "#ffdcbe",
+              "on-primary": "#003355",
+              "secondary-fixed": "#004e59",
+              "on-tertiary-fixed": "#ffdcbe",
+              "outline-variant": "#414750",
+              "tertiary-container": "#693c00",
+              "secondary-fixed-dim": "#006876",
+              "surface-variant": "#414750",
+              "surface-container-highest": "#333536",
+              "on-primary-container": "#d9e9ff",
+              "primary-fixed-dim": "#cfe5ff",
+              "tertiary": "#ffb86f",
+              "error": "#ffb4ab",
+              "surface-container": "#1e1e1e", /* Dark Surface #1E1E1E */
+              "tertiary-fixed": "#693c00",
+              "secondary-container": "#004e59",
+              "on-error-container": "#ffdad6",
+              "surface-container-high": "#282a2a",
+              "on-tertiary-container": "#ffdcbe",
+              "on-error": "#690005",
+              "on-secondary-fixed": "#a1efff",
+              "on-primary-fixed-variant": "#cfe5ff",
+              "on-secondary-container": "#a1efff",
+              "tertiary-fixed-dim": "#764400",
+              "outline": "#8b919a",
+              "surface-container-lowest": "#0d0e0f",
+              "error-container": "#93000a",
+              "surface-dim": "#121212",
+              "primary-fixed": "#004a78",
+              "on-surface-variant": "#c0c7d1",
+              "on-background": "#f1f1f1",
+              "on-secondary": "#00363d",
+              "background": "#121212", /* Dark Background #121212 */
+              "on-surface": "#f1f1f1"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(255, 255, 255, 0.05) 31px, rgba(255, 255, 255, 0.05) 32px);
+            background-size: 100% 32px;
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- Background Contact Screen (Dimmed) -->
+<div class="fixed inset-0 z-0 bg-background overflow-hidden filter blur-[3px] opacity-30">
+<!-- TopAppBar Placeholder -->
+<header class="fixed top-0 w-full flex items-center justify-between px-6 py-4 bg-surface-container-low border-b border-outline-variant/20 z-10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">menu_open</span>
+<h1 class="font-headline font-bold tracking-tight text-xl text-primary">InterActNote</h1>
+</div>
+<span class="material-symbols-outlined text-primary">search</span>
+</header>
+<!-- Contact Detail Content -->
+<main class="pt-24 px-6 max-w-2xl mx-auto space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-24 h-24 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant/30 shadow-lg">
+<span class="text-3xl font-headline font-bold text-on-secondary-container">JD</span>
+</div>
+<div>
+<h2 class="text-3xl font-headline font-bold text-on-surface">Julianne Deville</h2>
+<p class="text-on-surface-variant font-label text-sm uppercase tracking-wider">Senior Project Manager</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container rounded-xl border border-outline-variant/20">
+<p class="text-[11px] font-label font-bold uppercase tracking-widest text-secondary mb-2">Last Call</p>
+<p class="text-lg font-medium">Tuesday, 10:45 AM</p>
+<p class="text-sm text-on-surface-variant">Duration: 14m 22s</p>
+</div>
+<div class="p-6 bg-surface-container rounded-xl border border-outline-variant/20">
+<p class="text-[11px] font-label font-bold uppercase tracking-widest text-secondary mb-2">Relationship Score</p>
+<div class="h-2 w-full bg-surface-variant rounded-full mt-4">
+<div class="h-2 w-4/5 bg-gradient-to-r from-primary to-primary-container rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-8 bg-surface-container rounded-xl border border-outline-variant/20 notepad-lines min-h-[300px]">
+<h3 class="font-headline font-bold text-xl mb-6 text-on-surface">Recent Notes</h3>
+<p class="leading-[32px] text-on-surface-variant">Discussed the upcoming Q4 deliverables. Julianne mentioned a preference for the teal accents in the final UI. Need to follow up regarding the API documentation by next Thursday.</p>
+</div>
+</main>
+</div>
+<!-- Overlay Dimmer -->
+<div class="fixed inset-0 bg-black/70 z-20 backdrop-blur-[6px]"></div>
+<!-- Bottom Sheet UI -->
+<div class="fixed bottom-0 left-0 right-0 z-30 max-w-xl mx-auto">
+<div class="bg-surface-container-low rounded-t-[2rem] shadow-[0_-12px_60px_rgba(0,0,0,0.5)] flex flex-col max-h-[795px] overflow-hidden border-t border-outline-variant/30 backdrop-blur-2xl bg-opacity-95">
+<!-- Handle -->
+<div class="flex justify-center pt-4 pb-2">
+<div class="w-12 h-1.5 bg-outline-variant/60 rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="px-8 pt-4 pb-6 border-b border-outline-variant/20">
+<h2 class="font-headline font-bold text-2xl text-on-surface">Set Reminder</h2>
+<p class="text-on-surface-variant text-sm mt-1">Configure your follow-up alert</p>
+</div>
+<!-- Content Area (Scrollable) -->
+<div class="px-8 py-6 space-y-8 overflow-y-auto">
+<!-- Calendar Picker Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-secondary">Select Date</label>
+<span class="text-sm font-medium text-primary">March 2025</span>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center">
+<!-- Calendar Days Header -->
+<div class="text-[10px] font-bold text-outline uppercase pb-2">M</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">T</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">W</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">T</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">F</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">S</div>
+<div class="text-[10px] font-bold text-outline uppercase pb-2">S</div>
+<!-- Calendar Mock Grid -->
+<div class="py-2 text-sm text-outline/40">16</div>
+<div class="py-2 text-sm text-outline/40">17</div>
+<div class="py-2 text-sm text-outline/40">18</div>
+<div class="py-2 text-sm font-bold bg-primary text-on-primary rounded-full ring-2 ring-primary ring-offset-2 ring-offset-surface-container-low">19</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">20</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">21</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">22</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">23</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">24</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">25</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">26</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">27</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">28</div>
+<div class="py-2 text-sm hover:bg-surface-variant rounded-full cursor-pointer text-on-surface">29</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Time Picker Dial Section -->
+<section>
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-secondary block mb-4">Select Time</label>
+<div class="relative w-40 h-40 mx-auto bg-surface-container rounded-full border border-outline-variant/30 flex items-center justify-center">
+<div class="absolute inset-4 rounded-full border border-dashed border-outline-variant/20"></div>
+<!-- Dial Numbers -->
+<span class="absolute top-2 text-xs font-bold text-on-surface-variant">12</span>
+<span class="absolute right-2 text-xs font-bold text-on-surface-variant">3</span>
+<span class="absolute bottom-2 text-xs font-bold text-on-surface-variant">6</span>
+<span class="absolute left-2 text-xs font-bold text-on-surface-variant">9</span>
+<!-- Hand -->
+<div class="absolute h-[60px] w-0.5 bg-primary origin-bottom -translate-y-1/2 left-1/2 transform -rotate-45">
+<div class="absolute -top-3 -left-[14px] w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-lg">
+<span class="text-[10px] font-bold text-on-primary">9</span>
+</div>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary z-10"></div>
+<div class="mt-4 absolute bottom-0 -mb-6 text-center w-full">
+<span class="text-2xl font-headline font-bold text-on-surface">09:00 AM</span>
+</div>
+</div>
+</section>
+<!-- Repeat Options Section -->
+<section class="space-y-4">
+<label class="text-[11px] font-label font-bold uppercase tracking-widest text-secondary block">Repeat Interval</label>
+<div class="relative">
+<select class="w-full bg-surface-container-high border-b-2 border-primary py-3 px-4 rounded-t-lg font-medium text-on-surface focus:ring-0 appearance-none cursor-pointer">
+<option>None</option>
+<option>Daily</option>
+<option selected="">Weekly</option>
+<option>Monthly</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-primary">expand_more</span>
+</div>
+<div class="mt-8 p-4 bg-primary/10 rounded-xl border border-primary/20">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<p class="text-sm font-medium text-on-primary-fixed-variant leading-relaxed italic">
+                                    Will remind on Thursday, 19 March at 9:00 AM
+                                </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="px-8 pt-6 pb-12 flex items-center gap-4 bg-surface-container/50 border-t border-outline-variant/10">
+<button class="flex-1 py-4 text-on-surface font-headline font-bold text-sm tracking-wide bg-surface-variant/40 hover:bg-surface-variant/60 transition-colors rounded-full active:scale-95 duration-200">
+                    CANCEL
+                </button>
+<button class="flex-[1.5] py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline font-bold text-sm tracking-wide rounded-full shadow-lg shadow-primary/40 active:scale-95 duration-200 transition-all">
+                    SET REMINDER
+                </button>
+</div>
+</div>
+</div>
+</body></html>

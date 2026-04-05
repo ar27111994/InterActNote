@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Concierge Sync - Tablet Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.1) 32px);
+            background-size: 100% 32px;
+        }
+        body {
+            background-color: #121212;
+            color: #f9f9f9;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "error": "#ba1a1a",
+                "primary-fixed-dim": "#9acbff",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#001f25",
+                "on-surface": "#f9f9f9",
+                "tertiary-fixed": "#ffdcbe",
+                "secondary": "#006876",
+                "primary": "#005387",
+                "on-secondary-fixed-variant": "#004e59",
+                "surface-variant": "#e2e2e2",
+                "surface": "#121212",
+                "surface-dim": "#1a1c1c",
+                "on-primary-container": "#d9e9ff",
+                "tertiary-fixed-dim": "#ffb86f",
+                "surface-tint": "#02629e",
+                "on-tertiary-fixed": "#2c1600",
+                "background": "#121212",
+                "on-primary-fixed": "#001d34",
+                "surface-bright": "#1e1e1e",
+                "tertiary": "#764400",
+                "on-tertiary": "#ffffff",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#44d8f1",
+                "surface-container-highest": "#333333",
+                "secondary-fixed": "#a1efff",
+                "outline": "#717881",
+                "primary-fixed": "#cfe5ff",
+                "on-background": "#f9f9f9",
+                "primary-container": "#1b6ca8",
+                "on-primary-fixed-variant": "#004a78",
+                "inverse-on-surface": "#1a1c1c",
+                "on-tertiary-container": "#ffe3cb",
+                "inverse-surface": "#f9f9f9",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "surface-container-high": "#2a2a2a",
+                "surface-container": "#1e1e1e",
+                "on-secondary": "#ffffff",
+                "surface-container-low": "#161616",
+                "on-tertiary-fixed-variant": "#693c00",
+                "on-secondary-container": "#58e6ff",
+                "inverse-primary": "#9acbff",
+                "on-surface-variant": "#c0c7d1",
+                "tertiary-container": "#985900",
+                "surface-container-lowest": "#0a0a0a",
+                "secondary-container": "#006876",
+                "outline-variant": "#414750"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-50 dark:bg-slate-900 flex flex-col h-full py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="text-2xl font-bold text-sky-900 dark:text-sky-100 font-headline tracking-tight">Settings</h1>
+<p class="text-xs font-label uppercase tracking-widest text-slate-500 mt-1">Management Console</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active: Sync Settings (Determined from context) -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200 font-bold rounded-lg font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+<span>Sync Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="tablet_android">tablet_android</span>
+<span>Devices</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+<span>Security</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-800/50 pt-6 space-y-2">
+<button class="w-full bg-primary-container text-white py-2.5 rounded-lg font-headline text-sm font-bold active:scale-95 duration-150 transition-all shadow-lg shadow-primary/20 mb-4">
+                Export Data
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-900/20 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-600 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-900/20 transition-colors font-['Space_Grotesk'] text-sm tracking-tight" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar (Authority: JSON) -->
+<header class="sticky top-0 z-40 w-full bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 flex items-center justify-between px-8 h-16 ml-64">
+<div class="flex items-center gap-4">
+<span class="text-lg font-black tracking-tighter text-sky-900 dark:text-sky-100 font-['Space_Grotesk'] font-medium">Concierge Sync</span>
+<div class="h-4 w-[1px] bg-slate-700 mx-2"></div>
+<span class="text-on-surface-variant font-label text-sm">Sync Preferences</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-high border-none rounded-full px-5 py-1.5 text-sm w-64 focus:ring-2 focus:ring-primary transition-all font-label text-on-surface" placeholder="Search parameters..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+<button class="hover:text-sky-600 dark:hover:text-sky-300 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-sky-600 dark:hover:text-sky-300 transition-all duration-300 ease-in-out">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden border border-outline-variant/30">
+<img alt="Admin Avatar" class="w-full h-full object-cover" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtc9WdLb3GQI0AI76_QP6OMauzIKGz6JrMt9UfbKOsqBrhjWDPnudAMkSFG38DpsE3UywIZ-MKYtFIK7gSzt2XoL-0bOka2bCgjD_l00Rmo0uKTHk0UREDmNBrFJxcWWUner6zOLLhfpaio0E6N0rRfDHEEueEHpFWqBGu0j2wSWPwuTVh7T9TCHrPHZlyj6LWXkiMYM6z0dNL6XdFdCsekky0IvqTLAdarYmbD7HjSNrpeJhPKDLui-v4CTzPybSgLDZZOw_-e15_"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 p-10 min-h-screen">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section with Asymmetric Layout -->
+<div class="flex flex-col md:flex-row justify-between items-start mb-12 gap-8">
+<div class="flex-1">
+<h2 class="font-headline text-4xl font-black text-on-surface tracking-tighter mb-2">Sync Preferences</h2>
+<p class="text-on-surface-variant font-body text-lg max-w-lg leading-relaxed">
+                        Manage how your relationship data flows between devices. Optimized for low-latency architecture.
+                    </p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border-l-4 border-secondary flex flex-col gap-4 min-w-[320px]">
+<div class="flex items-center justify-between">
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Cloud Status</span>
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-secondary text-sm font-bold font-headline">Live</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface font-headline font-bold text-lg">Firebase (Spark Plan)</p>
+<p class="text-on-surface-variant text-sm font-label">Connected via US-East-1</p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Sync Frequency Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-full shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl" data-icon="schedule">schedule</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="speed">speed</span>
+                        Sync Frequency
+                    </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Real-time Option -->
+<button class="flex flex-col items-center justify-center p-6 rounded-xl border-2 border-secondary bg-secondary/5 transition-all">
+<span class="material-symbols-outlined text-secondary mb-3" data-icon="bolt">bolt</span>
+<span class="font-headline font-bold text-on-surface">Real-time</span>
+<span class="text-[10px] font-label uppercase tracking-tighter text-secondary mt-1">Recommended</span>
+</button>
+<!-- Hourly Option -->
+<button class="flex flex-col items-center justify-center p-6 rounded-xl border-2 border-transparent bg-surface-container-low hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mb-3" data-icon="update">update</span>
+<span class="font-headline font-bold text-on-surface-variant">Hourly</span>
+<span class="text-[10px] font-label uppercase tracking-tighter text-outline mt-1">Balanced</span>
+</button>
+<!-- Manual Option -->
+<button class="flex flex-col items-center justify-center p-6 rounded-xl border-2 border-transparent bg-surface-container-low hover:border-outline-variant transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mb-3" data-icon="touch_app">touch_app</span>
+<span class="font-headline font-bold text-on-surface-variant">Manual</span>
+<span class="text-[10px] font-label uppercase tracking-tighter text-outline mt-1">On-Demand</span>
+</button>
+</div>
+</div>
+<!-- Sync Now CTA Card -->
+<div class="bg-surface-container p-8 rounded-full flex flex-col justify-between items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="sync" style="font-variation-settings: 'wght' 600;">sync</span>
+</div>
+<div>
+<h3 class="font-headline text-2xl font-black text-on-surface mb-2">Push Sync</h3>
+<p class="text-sm font-label text-on-surface-variant mb-8">Force immediate state reconciliation across all nodes.</p>
+</div>
+<div class="w-full">
+<button class="w-full bg-gradient-to-br from-secondary to-primary-container text-white py-4 rounded-xl font-headline font-bold tracking-tight shadow-lg shadow-secondary/20 hover:scale-[1.02] active:scale-95 transition-all mb-4">
+                            Sync Now
+                        </button>
+<div class="flex items-center justify-center gap-2 text-xs font-label text-on-surface-variant/70">
+<span class="material-symbols-outlined text-[14px]" data-icon="history">history</span>
+                            Last synced: 2 mins ago
+                        </div>
+</div>
+</div>
+<!-- Data Export Section (Asymmetric Full Width) -->
+<div class="md:col-span-3 bg-surface-container-lowest p-10 rounded-full flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-4">
+                            Infrastructure
+                        </div>
+<h3 class="font-headline text-3xl font-black text-on-surface mb-4">Data Export Archive</h3>
+<p class="text-on-surface-variant font-body leading-relaxed max-w-xl">
+                            Generate a portable snapshot of your entire database schema and relationship tree. Exports are packaged in standardized JSON format for maximum interoperability.
+                        </p>
+</div>
+<div class="flex flex-col gap-4 w-full md:w-80">
+<div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant/10 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="javascript">javascript</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface">Universal JSON</p>
+<p class="text-xs font-label text-outline">v2.4 Format</p>
+</div>
+</div>
+<button class="text-secondary hover:bg-secondary/10 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+<div class="p-6 rounded-xl bg-surface-container-low border border-outline-variant/10 flex items-center justify-between opacity-50">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="description">description</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface">CSV Manifest</p>
+<p class="text-xs font-label text-outline">Coming Soon</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="lock">lock</span>
+</div>
+</div>
+</div>
+<!-- Notepad Style Notes (Design System specific) -->
+<div class="md:col-span-3 bg-surface-container-lowest p-8 rounded-full">
+<h4 class="font-headline text-sm font-bold uppercase tracking-widest text-outline mb-4">Internal Engineering Notes</h4>
+<div class="notepad-lines min-h-[160px] font-body text-on-surface-variant text-sm leading-[32px] px-2 outline-none" contenteditable="true">
+                        System reconciled at 14:32:01 UTC. No conflicts detected in primary shard. Secondary backup in progress for "The Digital Concierge" tenant. Delta compression enabled for mobile tablet sync.
+                    </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Draggable Handle Overlay (Glassmorphism Example from Design System) -->
+<div class="fixed bottom-10 right-10 w-80 bg-surface-container-lowest/40 backdrop-blur-xl border border-white/10 rounded-full p-6 shadow-2xl z-50">
+<div class="w-8 h-1 bg-outline-variant/40 rounded-full mx-auto mb-6"></div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-gradient-to-tr from-secondary to-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-surface text-lg leading-tight">Sync Mesh</p>
+<p class="text-xs font-label text-on-surface-variant uppercase tracking-tighter">4 Active Nodes</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs font-label">
+<span class="text-on-surface-variant">Uplink Speed</span>
+<span class="text-secondary font-bold">48.2 MB/s</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[82%]"></div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,36 @@
+# InterActNote Interactive Prototype Plan
+
+## 1. Objective
+To create a high-fidelity interactive prototype of InterActNote, demonstrating the core user flows across mobile, tablet, and web platforms in both light and dark modes.
+
+## 2. Core Flows to Prototype
+
+### Flow A: Onboarding & Permissions (Mobile)
+*   **Path:** Splash (S1) → Sign In (S2) → Permissions Onboarding (S3) → Main Dashboard (S4).
+*   **Interactions:** Click 'Get Started' on Splash, 'Sign In' on Auth, and 'Grant' on each Permission step.
+
+### Flow B: The "Digital Concierge" Call Experience (Mobile)
+*   **Path:** Incoming Call Simulation → Call Overlay Popup (S12) → Inline Note Editing → Call End Grace Period.
+*   **Interactions:** Draggable overlay, swipe between notes, tap 'Edit' for inline changes.
+
+### Flow C: Relationship Management (Mobile/Tablet)
+*   **Path:** Contacts Tab (S5) → Contact "Folder" (S8) → Note Editor (S9) / Recordings Player (F6).
+*   **Interactions:** Tab switching (Notes/Recordings/History), expanding call logs, play/pause recordings.
+
+### Flow D: Advanced Utility
+*   **Path:** Call Log (S6) → Advanced Search (S7) → Filtered Results.
+*   **Interactions:** Date picking, toggle 'Has Notes', apply search.
+
+## 3. Interactive Elements to Add
+*   **Navigation:** Linking all Bottom Nav and Side Rail items.
+*   **State Changes:** Light/Dark mode toggles where applicable.
+*   **Feedback:** Haptic-style animations for saves and successful actions.
+
+## 4. Prototype Mapping
+| Source Screen | Interaction | Destination Screen |
+| :--- | :--- | :--- |
+| {{DATA:SCREEN:SCREEN_10}} (Splash) | Auto-timer / Tap | {{DATA:SCREEN:SCREEN_21}} (Sign In) |
+| {{DATA:SCREEN:SCREEN_21}} (Sign In) | Tap 'Sign In' | {{DATA:SCREEN:SCREEN_3}} (Permissions) |
+| {{DATA:SCREEN:SCREEN_40}} (Notes Tab) | Bottom Nav: Contacts | {{DATA:SCREEN:SCREEN_43}} (Contacts Tab) |
+| {{DATA:SCREEN:SCREEN_43}} (Contacts Tab) | Tap Contact Card | {{DATA:SCREEN:SCREEN_17}} (Contact Screen) |
+| {{DATA:SCREEN:SCREEN_17}} (Contact Screen) | Tap 'Add Note' | {{DATA:SCREEN:SCREEN_28}} (Note Editor) |

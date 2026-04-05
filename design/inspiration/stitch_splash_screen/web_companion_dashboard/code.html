@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote | Web Companion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#414750",
+              "on-secondary-container": "#006573",
+              "tertiary-fixed-dim": "#ffb86f",
+              "secondary-fixed-dim": "#44d8f1",
+              "outline": "#717881",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "surface-bright": "#f9f9f9",
+              "tertiary": "#764400",
+              "on-tertiary-fixed": "#2c1600",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#c0c7d1",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#cfe5ff",
+              "tertiary-container": "#985900",
+              "on-primary-container": "#d9e9ff",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001d34",
+              "primary-container": "#1b6ca8",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f3f3f3",
+              "surface-container-high": "#e8e8e8",
+              "on-background": "#1a1c1c",
+              "surface-container": "#eeeeee",
+              "primary-fixed-dim": "#9acbff",
+              "tertiary-fixed": "#ffdcbe",
+              "error-container": "#ffdad6",
+              "surface-tint": "#02629e",
+              "surface": "#f9f9f9",
+              "on-secondary-fixed": "#001f25",
+              "secondary-fixed": "#a1efff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#004e59",
+              "inverse-primary": "#9acbff",
+              "on-primary-fixed-variant": "#004a78",
+              "primary": "#005387",
+              "on-tertiary-container": "#ffe3cb",
+              "on-primary": "#ffffff",
+              "secondary-container": "#58e6ff",
+              "on-tertiary-fixed-variant": "#693c00",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary": "#006876",
+              "on-surface": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "inverse-surface": "#2f3131"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 1.95rem, #c0c7d11a 1.95rem, #c0c7d11a 2rem);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col py-6 px-4 h-screen w-64 border-r-0 bg-slate-50 dark:bg-slate-950 font-['Space_Grotesk'] text-sm tracking-tight">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-blue-800 dark:text-blue-300">InterActNote</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-1">Digital Concierge</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Relationships</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors duration-200 bg-blue-100/50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 font-semibold border-r-4 border-blue-700 dark:border-blue-400" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span>Interactions</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Notes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full transition-colors duration-200 text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 rounded-full font-medium shadow-lg shadow-primary/20 flex items-center justify-center gap-2 active:opacity-80 active:scale-[0.99] transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>New Interaction</span>
+</button>
+<div class="mt-6 flex items-center gap-3 px-2">
+<img alt="User Profile" class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant/30" data-alt="Stylized male professional avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0R6FyVxbaen7mKIuCLDGAmORv7f4ScHRHtGuKjW9T93Nl09l2grKQPaSSkbV0cflQqLr4mLw-sHttbULJbvuL0lETXWVAy4G9W6VBRh7VrUFbrc_N7PbrqLFw-AyZ28MmVoAOP0at0k1Rq-svuy4uB1BdyRqwiPnma7LtORyZQy3ZZbTosDft-WzVjb31hpFM13qDK0BtN9Ep4MhfOLbQ5nS7Y42RO0l2G-Ltd1DM2fs1lw5m0dYemoky9NU3eneXceOy6heLkJM9"/>
+<div>
+<p class="font-bold text-on-surface text-xs">Julian Vance</p>
+<p class="text-[10px] text-slate-500">Premium Plan</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full h-16 sticky top-0 flex items-center justify-between px-6 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50 font-['Space_Grotesk'] font-medium">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-black text-blue-800 dark:text-blue-200">Interactions</h2>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface-variant text-sm">Active Session</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low rounded-full border-none text-sm w-64 focus:ring-2 focus:ring-blue-500/20 transition-all" placeholder="Search relationships..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-blue-600">help_outline</span>
+</div>
+</div>
+</header>
+<!-- Two-Pane Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Pane: Notes List (35%) -->
+<section class="w-[35%] border-r border-outline-variant/10 bg-surface flex flex-col">
+<div class="p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline text-xl font-bold tracking-tight">Recent Notes</h3>
+<span class="text-xs font-label text-secondary font-semibold bg-secondary-container/30 px-2 py-1 rounded">24 Total</span>
+</div>
+<div class="space-y-1">
+<!-- Contact Group -->
+<div class="group">
+<div class="flex items-center gap-2 mb-2 px-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline">Alara Aris</span>
+</div>
+<div class="space-y-2">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm border-l-4 border-primary transition-all hover:translate-x-1 cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-outline">OCT 14 • 14:20</span>
+<span class="material-symbols-outlined text-sm text-primary">push_pin</span>
+</div>
+<h4 class="font-bold text-sm mb-1 leading-tight">Q4 Expansion Strategy Review</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Discussed the upcoming headcount budget for the Tokyo office. Alara mentioned concerns about...</p>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-xl transition-all hover:bg-surface-container-high cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-outline text-slate-400">OCT 12 • 09:15</span>
+</div>
+<h4 class="font-medium text-sm mb-1 leading-tight text-on-surface/80">Follow-up: Vendor Selection</h4>
+<p class="text-xs text-slate-400 line-clamp-1">Quick sync regarding the Cloudfront contract renewal.</p>
+</div>
+</div>
+</div>
+<!-- Another Contact Group -->
+<div class="pt-6">
+<div class="flex items-center gap-2 mb-2 px-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-outline">Marcus Thorne</span>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-xl transition-all hover:bg-surface-container-high cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-mono text-outline text-slate-400">OCT 10 • 16:45</span>
+</div>
+<h4 class="font-medium text-sm mb-1 leading-tight text-on-surface/80">Product Architecture Sync</h4>
+<p class="text-xs text-slate-400 line-clamp-1">Reviewed the v2.4 schema changes for the database...</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: Contact Detail (65%) -->
+<section class="w-[65%] bg-surface-container-low overflow-y-auto">
+<!-- Profile Header -->
+<div class="relative bg-gradient-to-br from-primary to-primary-container p-10 pb-20 text-white">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-6">
+<div class="relative">
+<img alt="Alara Aris" class="w-24 h-24 rounded-full border-4 border-white/20 shadow-2xl" data-alt="Portrait of a sophisticated female executive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKbwAlaz2AlrT2sWIZ7okHQ7CAzid2z4ZfDMF7OOehG6LsY-XUt4h3WnTwA8Si1Ozc1Zh0PdLuPC3JbNn9GMQ1bzI7MjKG8FGq1-hsE8osiVzbbB68zuJBYGHDYboJ-U9ucB0mhborMkJb8WwL6qQep3w6jyHG60wOczPDuk6AdCUtcnZC74Kqzi5miy_PrV0v9OFlPxBNmmnX7GDNad-BoQY0MQe1LXyKv5Mqj27SAvUFw-RzDXnDiyHt9Bgjz30RsWudasu1AuZG"/>
+<div class="absolute bottom-1 right-1 w-6 h-6 bg-secondary rounded-full flex items-center justify-center border-2 border-white">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-3xl font-bold tracking-tight">Alara Aris</h2>
+<p class="text-white/70 font-label tracking-wide text-sm">VP of Operations, NEXUS CORP</p>
+<div class="flex gap-2 mt-4">
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">call</span> Call
+                                    </button>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-medium flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">mail</span> Email
+                                    </button>
+<button class="bg-white text-primary px-4 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm">add_box</span> Add Note
+                                    </button>
+</div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[10px] uppercase tracking-widest text-white/50 mb-1">Relationship Score</p>
+<p class="text-4xl font-headline font-black text-secondary-container">94%</p>
+</div>
+</div>
+</div>
+<!-- Tabs & Content -->
+<div class="px-10 -mt-10 pb-10">
+<div class="glass-panel rounded-2xl p-2 flex gap-1 mb-8 shadow-xl border border-white/40">
+<button class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-primary text-white shadow-md">Notes</button>
+<button class="flex-1 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">Recordings</button>
+<button class="flex-1 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">Call History</button>
+<button class="flex-1 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">Insights</button>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Active Editor -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/5">
+<div class="px-6 py-4 bg-surface-container flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<h5 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Lined Notepad Editor</h5>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer hover:text-primary">format_bold</span>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer hover:text-primary">format_italic</span>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer hover:text-primary">format_list_bulleted</span>
+</div>
+</div>
+<div class="p-8 notepad-lines text-on-surface/90 font-body italic text-lg h-96 outline-none" contenteditable="true">
+                                Meeting with Alara regarding the Q4 expansion strategy.<br/>
+                                - Discussed Tokyo and Singapore office growth.<br/>
+                                - Budget approved for 5 new senior engineering roles.<br/>
+                                - Alara mentioned she prefers direct updates on Friday afternoons.<br/>
+                                - Follow up with the HR team regarding the visa sponsorship questions for the new hires next week.<br/>
+<br/>
+                                Key takeaway: Alignment is high, but we need to watch the burn rate on office renovations.
+                            </div>
+<div class="px-8 py-4 border-t border-outline-variant/10 flex justify-between items-center text-[10px] text-outline">
+<span>Last saved: 2 minutes ago</span>
+<div class="flex gap-2">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Auto-sync active</span>
+</div>
+</div>
+</div>
+<!-- Interaction History Grid (Bento Style) -->
+<div class="grid grid-cols-3 gap-6">
+<div class="col-span-2 bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<h5 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-4">Latest Insights</h5>
+<div class="space-y-4">
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+</div>
+<div>
+<p class="text-sm font-bold">Sentiment Analysis: Positive</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Engagement levels have increased by 12% since the last quarter. Alara responds most favorably to data-driven proposals during morning slots.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">event_available</span>
+</div>
+<div>
+<p class="text-sm font-bold">Next Recommended Action</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">Schedule a "Personal Connect" before Oct 25th. It’s been 30 days since the last non-work-focused interaction.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-tr from-secondary to-on-secondary-fixed-variant p-6 rounded-2xl shadow-sm text-white flex flex-col justify-between">
+<span class="material-symbols-outlined text-3xl">mic</span>
+<div>
+<p class="text-xs font-medium opacity-70">Total Voice Time</p>
+<p class="text-2xl font-headline font-bold">12h 45m</p>
+<div class="mt-4 flex -space-x-2">
+<img class="w-6 h-6 rounded-full border border-white/20" data-alt="Small avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGtBW8Ks23InYHH9blsj-hwIKD0opkmwPBmQfPY0Gyp-oDRSqap8171o_eaZK6fKUqG8jGXpD0sqOSiorAen_2NOFJSSwcKlmQKxsvkJPA0Biq4K3f0-pj9M5S_yUPFA4xLcQsrP68xB3vCPlHIDMTcIjmRNmWJUcRiqUi-35f3lexryR42CBkiuPngEXybxE5mHcx0jjA_7bsWao6Mby_PNePM56euNKpEQ6yNMaOaSpX6vDd4tWE2pzkO8XAvc9UEChdV9Hd-uf0"/>
+<img class="w-6 h-6 rounded-full border border-white/20" data-alt="Small avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYA1rn555qE51KtXfDPyce5MTYCiXnhjJWE42O6trgR2RF7Cf5BJARD8FL2NaMQCxxnIkB8xOYACnmdVu90eCMqoOlLohevGEu5KIVFXvp4URbtvCb4I9prJgApbUveGnG5ExKq38AwgsJBpiGmnUONleeiYaj0BZsDFAEFl4EbMZ7wVLyi9aviJkYQYjFp_1SpzKf2OslzW_Q4Vdqy1ApV3Gkx12CEphstnIC0S18QmQk0cuHQYb-bJPbeQztqcr19KKOiOf-2AdY"/>
+<div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[8px] font-bold">+8</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed as per Task-Focused Detail View Context -->
+</body></html>

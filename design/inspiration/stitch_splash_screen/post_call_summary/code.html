@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c0c7d1",
+              "on-primary-container": "#d9e9ff",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary": "#006876",
+              "surface-container": "#eeeeee",
+              "inverse-primary": "#9acbff",
+              "inverse-surface": "#2f3131",
+              "surface-bright": "#f9f9f9",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "on-secondary-fixed-variant": "#004e59",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#9acbff",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#693c00",
+              "primary-container": "#1b6ca8",
+              "on-primary-fixed": "#001d34",
+              "on-background": "#1a1c1c",
+              "surface": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-container": "#ffe3cb",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#ffdcbe",
+              "tertiary-container": "#985900",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#006573",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#764400",
+              "on-secondary-fixed": "#001f25",
+              "on-primary-fixed-variant": "#004a78",
+              "background": "#f9f9f9",
+              "secondary-container": "#58e6ff",
+              "surface-container-low": "#f3f3f3",
+              "on-surface-variant": "#414750",
+              "surface-variant": "#e2e2e2",
+              "surface-tint": "#02629e",
+              "secondary-fixed": "#a1efff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#44d8f1",
+              "tertiary-fixed-dim": "#ffb86f",
+              "outline": "#717881",
+              "primary-fixed": "#cfe5ff",
+              "primary": "#005387"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.15) 31px, rgba(192, 199, 209, 0.15) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+        .countdown-ring {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 25;
+            transition: stroke-dashoffset 1s linear;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen">
+<!-- Top Navigation Bar (Shared Component: TopAppBar) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-slate-50 dark:bg-slate-900">
+<div class="flex items-center gap-4">
+<button class="text-blue-800 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-bold text-blue-900 dark:text-blue-100 font-['Space_Grotesk'] tracking-tight">InterActNote</h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="User profile photo headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-KWbLjyBU5ySAD9gr8QkY0T22QMs_rUqGzze0cOymcO9dVxG4MyEq3vZoPUACGfy30Mw0KegaspOBGQqYByuZrVMl3UiSsChEnALM17FjZQmkSJhgX5N35pJ_3nI-XAOuULfVZs_yQ6QbXDWprZLTmZgsHpBhPx44mNlDFonJGl035xy-WiHsvBz07P1F5OIJ2rb_NzY_MmjKMvbFplIbiDptGN6KcOreVkI5X2SWz04YwAIiJsPCUq-LTIbRyEhWEpM8MIW4O58y"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Blurred Background Content) -->
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto opacity-40 select-none pointer-events-none">
+<div class="space-y-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-headline font-bold text-xl">JD</div>
+<div>
+<h2 class="font-headline font-bold text-2xl tracking-tight text-on-surface">Julianne Deville</h2>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-widest">Global Logistics Director</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-full space-y-4">
+<div class="h-4 w-3/4 bg-surface-container-high rounded-full"></div>
+<div class="h-4 w-1/2 bg-surface-container-high rounded-full"></div>
+</div>
+</div>
+</main>
+<!-- Post-Call Grace Period Overlay -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end">
+<!-- Backdrop Blur for editorial focus -->
+<div class="absolute inset-0 bg-on-surface/5 backdrop-blur-sm"></div>
+<!-- Draggable Overlay Card (Floating Overlay) -->
+<div class="relative w-full max-w-xl mx-auto bg-surface-container-lowest/90 backdrop-blur-xl rounded-t-[2rem] shadow-[0_-8px_32px_rgba(0,83,135,0.06)] border-t border-white/20 p-6 flex flex-col gap-6 animate-in slide-in-from-bottom duration-500">
+<!-- Drag Handle -->
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full self-center"></div>
+<!-- Header Section -->
+<div class="flex justify-between items-start">
+<div class="space-y-1">
+<span class="text-[10px] font-label font-bold uppercase tracking-[0.2em] text-secondary">Session Finalized</span>
+<h2 class="font-headline text-3xl font-bold text-on-surface tracking-tight">Call Ended</h2>
+</div>
+<!-- Countdown Visual -->
+<div class="relative flex items-center justify-center w-14 h-14">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-high" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-primary countdown-ring" cx="28" cy="28" fill="transparent" r="24" stroke="currentColor" stroke-dasharray="150.8" stroke-dashoffset="40" stroke-width="3"></circle>
+</svg>
+<span class="absolute font-headline font-bold text-sm text-primary">24s</span>
+</div>
+</div>
+<!-- Notepad Section -->
+<div class="relative group">
+<div class="absolute -left-3 top-0 bottom-0 w-[2px] bg-error/10"></div>
+<textarea class="w-full h-64 bg-transparent border-none focus:ring-0 resize-none notepad-lines font-body text-on-surface-variant placeholder:text-outline-variant placeholder:italic p-0" placeholder="Add call summary note..."></textarea>
+</div>
+<!-- Relationship Metadata (Asymmetric Layout) -->
+<div class="flex items-center gap-4 py-2">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-primary-container text-[10px] flex items-center justify-center text-white font-bold">QA</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-lowest bg-secondary text-[10px] flex items-center justify-center text-white font-bold">HR</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-label font-bold uppercase tracking-wider text-outline-variant">Tags</span>
+<span class="text-xs font-medium text-on-surface">Quarterly Audit, Follow-up</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-3 pt-2">
+<button class="flex-1 py-4 px-6 rounded-full font-headline font-bold text-sm bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors active:scale-95 duration-150">
+                    Dismiss
+                </button>
+<button class="flex-[2] py-4 px-6 rounded-full font-headline font-bold text-sm bg-gradient-to-br from-primary to-primary-container text-white shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95 duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+                    Save Note
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Shared Component: BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-8px_32px_rgba(0,83,135,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 active:scale-95 transition-transform duration-150 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span class="text-[11px] font-['Inter'] font-medium uppercase tracking-wider mt-1">Calls</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 active:scale-95 transition-transform duration-150 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[11px] font-['Inter'] font-medium uppercase tracking-wider mt-1">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-900 dark:text-cyan-100 rounded-2xl px-5 py-1.5 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="description" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-[11px] font-['Inter'] font-medium uppercase tracking-wider mt-1">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 active:scale-95 transition-transform duration-150 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[11px] font-['Inter'] font-medium uppercase tracking-wider mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - Call Overlay Floating Widget</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Space Grotesk & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#58e6ff",
+              "outline-variant": "#c0c7d1",
+              "on-primary-fixed": "#001d34",
+              "on-surface": "#1a1c1c",
+              "secondary-fixed": "#a1efff",
+              "on-error-container": "#93000a",
+              "surface-tint": "#02629e",
+              "on-primary-container": "#d9e9ff",
+              "inverse-surface": "#2f3131",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#9acbff",
+              "secondary-fixed-dim": "#44d8f1",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f3f3f3",
+              "outline": "#717881",
+              "surface-variant": "#e2e2e2",
+              "on-error": "#ffffff",
+              "on-tertiary-container": "#ffe3cb",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed": "#001f25",
+              "on-primary": "#ffffff",
+              "surface-dim": "#dadada",
+              "tertiary-fixed": "#ffdcbe",
+              "on-tertiary-fixed-variant": "#693c00",
+              "surface-bright": "#f9f9f9",
+              "on-tertiary-fixed": "#2c1600",
+              "tertiary-container": "#985900",
+              "surface-container": "#eeeeee",
+              "surface": "#f9f9f9",
+              "inverse-on-surface": "#f1f1f1",
+              "primary-fixed-dim": "#9acbff",
+              "on-secondary-container": "#006573",
+              "on-surface-variant": "#414750",
+              "error": "#ba1a1a",
+              "primary": "#005387",
+              "secondary": "#006876",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#004e59",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container-high": "#e8e8e8",
+              "tertiary": "#764400",
+              "primary-container": "#1b6ca8",
+              "primary-fixed": "#cfe5ff",
+              "tertiary-fixed-dim": "#ffb86f",
+              "on-primary-fixed-variant": "#004a78",
+              "background": "#f9f9f9",
+              "on-background": "#1a1c1c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .lined-paper {
+            background-image: linear-gradient(rgba(192, 199, 209, 0.15) 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden">
+<!-- Generic Dialer Background (Blurred/Dimmed) -->
+<div class="fixed inset-0 z-0 flex flex-col items-center justify-between py-12 px-6 bg-slate-900/40">
+<div class="w-full max-w-md space-y-8 opacity-40 blur-sm grayscale pointer-events-none">
+<div class="text-center space-y-2">
+<div class="text-4xl font-light text-white">00:42</div>
+<div class="text-xl text-white/80">Sarah Jenkins</div>
+</div>
+<div class="grid grid-cols-3 gap-8 justify-items-center pt-20">
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">mic_off</span></div>
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">grid_view</span></div>
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">volume_up</span></div>
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">add</span></div>
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">videocam</span></div>
+<div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-white"><span class="material-symbols-outlined text-3xl">contacts</span></div>
+</div>
+<div class="flex justify-center pt-12">
+<div class="w-20 h-20 rounded-full bg-red-600 flex items-center justify-center text-white"><span class="material-symbols-outlined text-4xl">call_end</span></div>
+</div>
+</div>
+</div>
+<!-- Floating UI Overlay Container -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+<!-- Main Draggable Card (Visual representation only) -->
+<div class="relative w-full max-w-sm sm:max-w-md flex gap-3 items-start">
+<!-- Side Floating Actions (Teal/Secondary Accents) -->
+<div class="flex flex-col gap-2 pt-20">
+<button class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface-variant shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-lowest text-on-surface-variant shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+<!-- The Main Floating Widget Card -->
+<div class="flex-1 glass-panel rounded-full shadow-[0_8px_32px_rgba(0,83,135,0.12)] border border-white/40 overflow-hidden flex flex-col max-h-[707px]">
+<!-- Draggable Handle -->
+<div class="w-full flex justify-center py-3 cursor-grab active:cursor-grabbing">
+<div class="w-10 h-1.5 bg-outline-variant/30 rounded-full"></div>
+</div>
+<!-- Header -->
+<header class="px-6 pb-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-primary/10" data-alt="Close up professional portrait of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1nYogl6t2AdZDUak9q2i0J2IsMEFk9vVtlXmChmGovIGqDyWghTPJXt8H3HhHw8dy6vOktKl25XTv2TC2cEuCf9udaGzB12klMJM3Tv_dJ49NqcOGh1wsarOQRbIqVOpelHVCR7rfaglxBVk2bTTnj8XnIra-81gs9cCNzWNU_6VTs_LDsUhzOdaGJ3mx5zPFfK1haQXR1R3mhsiBi8TO7hpUCAIZVY7JTPTQ7SJOn5HAWQ171UthkJ75PSs6N9qmRbphVSWWRXKS"/>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-white rounded-full"></div>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline font-bold text-xl text-primary tracking-tight">Sarah Jenkins</h2>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Mobile</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="note_add">note_add</span>
+</button>
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="fiber_manual_record">fiber_manual_record</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</header>
+<!-- Body (Scrollable Lined Notepad) -->
+<div class="flex-1 overflow-y-auto px-6 py-2">
+<div class="lined-paper min-h-[160px] text-on-surface-variant font-body text-sm leading-relaxed">
+                        Remind Sarah about the follow-up proposal for the Q1 project. She mentioned the budget might be tight but is looking for a tiered approach.
+                        <br/>
+                        Focus on the technical integration first.
+                    </div>
+</div>
+<!-- Pagination Dots -->
+<div class="flex justify-center items-center gap-1.5 py-4">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant/50"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-outline-variant/50"></div>
+</div>
+<!-- Footer Metadata -->
+<footer class="px-6 py-4 bg-surface-container-low/50 flex justify-between items-center border-t border-outline-variant/10">
+<div class="flex flex-col gap-0.5">
+<span class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold">Created: Yesterday</span>
+<span class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant font-semibold">Last call: 2 days ago</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+<span class="font-label text-[11px] font-bold">History</span>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<!-- Navigation Shell (Suppressed as per rules for transactional/overlay focus, but TopAppBar for context if needed) -->
+<div class="fixed top-0 left-0 w-full z-[60] px-6 py-4 flex justify-between items-center pointer-events-none opacity-0">
+<h1 class="font-headline font-black text-primary text-2xl tracking-tighter">InterActNote</h1>
+</div>
+</body></html>

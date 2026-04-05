@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Call Overlay - No Notes (Dark)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(theme('colors.outline-variant' / 10%) 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c0c7d1",
+              "on-secondary-fixed": "#001f25",
+              "primary-container": "#1b6ca8",
+              "secondary": "#006876",
+              "primary-fixed-dim": "#9acbff",
+              "on-tertiary-fixed-variant": "#693c00",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#9acbff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#44d8f1",
+              "tertiary-container": "#985900",
+              "on-primary-fixed-variant": "#004a78",
+              "tertiary-fixed-dim": "#ffb86f",
+              "primary": "#005387",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcbe",
+              "surface-variant": "#e2e2e2",
+              "on-tertiary-container": "#ffe3cb",
+              "on-primary-fixed": "#001d34",
+              "on-background": "#1a1c1c",
+              "on-secondary-fixed-variant": "#004e59",
+              "outline": "#717881",
+              "on-surface-variant": "#414750",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "inverse-on-surface": "#f1f1f1",
+              "surface-container-low": "#f3f3f3",
+              "secondary-container": "#58e6ff",
+              "primary-fixed": "#cfe5ff",
+              "background": "#f9f9f9",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-container": "#006573",
+              "surface-container": "#eeeeee",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "on-primary-container": "#d9e9ff",
+              "surface-tint": "#02629e",
+              "secondary-fixed": "#a1efff",
+              "inverse-surface": "#2f3131",
+              "error": "#ba1a1a",
+              "tertiary": "#764400",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-secondary-fixed font-body text-on-surface flex items-center justify-center min-h-screen p-6">
+<!-- Main Content Background Simulation (Blurred App Context) -->
+<div class="fixed inset-0 z-0 flex flex-wrap gap-4 p-8 opacity-20 grayscale">
+<div class="w-full h-32 bg-primary-container rounded-xl"></div>
+<div class="w-2/3 h-64 bg-surface-container-high rounded-xl"></div>
+<div class="w-1/4 h-64 bg-surface-container-high rounded-xl"></div>
+<div class="w-full h-48 bg-surface-container-high rounded-xl"></div>
+</div>
+<!-- Floating Overlay Card -->
+<main class="relative z-10 w-full max-w-md">
+<div class="glass-panel bg-inverse-surface/90 rounded-full shadow-[0_8px_32px_rgba(0,83,135,0.2)] overflow-hidden border border-outline-variant/10">
+<!-- Handle for dragging -->
+<div class="flex justify-center pt-3 pb-1">
+<div class="w-8 h-1 bg-outline-variant/30 rounded-full"></div>
+</div>
+<!-- Header Section -->
+<header class="px-6 py-4 flex items-center justify-between border-b border-outline-variant/5">
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-primary overflow-hidden border border-outline-variant/20">
+<span class="material-symbols-outlined text-3xl">person</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary rounded-full border-2 border-inverse-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-white" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+</div>
+<div>
+<h1 class="font-headline font-bold text-lg tracking-tight text-white">Unknown Caller</h1>
+<p class="font-label text-[10px] uppercase tracking-[0.1em] text-secondary-fixed-dim">Active Call • 00:42</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-error/20 text-error-container hover:bg-error hover:text-white transition-all duration-200">
+<span class="material-symbols-outlined">call_end</span>
+</button>
+</header>
+<!-- Body Section: Notepad Style -->
+<section class="notepad-lines min-h-[300px] p-8 flex flex-col items-center justify-center text-center">
+<div class="bg-inverse-surface py-2 px-4 rounded-xl border border-outline-variant/5 shadow-sm">
+<div class="w-16 h-16 bg-surface-container-high/10 rounded-full flex items-center justify-center mb-4 mx-auto">
+<span class="material-symbols-outlined text-4xl text-outline/40">note_stack</span>
+</div>
+<h2 class="font-headline text-xl text-white/90 mb-2">No notes found</h2>
+<p class="font-body text-sm text-outline-variant/60 mb-8 max-w-[240px]">This relationship is just beginning. Start documenting the conversation now.</p>
+<!-- CTA -->
+<button class="group flex items-center gap-2 bg-gradient-to-br from-secondary to-on-secondary-fixed-variant px-6 py-3 rounded-lg shadow-lg hover:shadow-secondary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-body font-semibold text-white">Add first note</span>
+</button>
+</div>
+</section>
+<!-- Footer Controls -->
+<footer class="px-6 py-4 bg-black/20 flex justify-around items-center">
+<button class="flex flex-col items-center gap-1 group">
+<div class="p-2 rounded-full group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-outline-variant">mic_off</span>
+</div>
+<span class="font-label text-[10px] uppercase text-outline-variant/60">Mute</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="p-2 rounded-full group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-outline-variant">volume_up</span>
+</div>
+<span class="font-label text-[10px] uppercase text-outline-variant/60">Speaker</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="p-2 rounded-full group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-outline-variant">pause</span>
+</div>
+<span class="font-label text-[10px] uppercase text-outline-variant/60">Hold</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<div class="p-2 rounded-full group-hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-outline-variant">keyboard</span>
+</div>
+<span class="font-label text-[10px] uppercase text-outline-variant/60">Keypad</span>
+</button>
+</footer>
+</div>
+<!-- Secondary Contextual Card (Peek) -->
+<div class="mt-4 mx-4 glass-panel bg-white/5 rounded-full p-4 flex items-center justify-between border border-white/5 shadow-sm overflow-hidden">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">history</span>
+<span class="font-body text-xs text-outline-variant/80">Last interacted: <span class="text-white">Never</span></span>
+</div>
+<span class="material-symbols-outlined text-outline-variant/40 text-sm">chevron_right</span>
+</div>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 p-12 pointer-events-none opacity-10">
+<span class="material-symbols-outlined text-[200px] text-primary" style="font-variation-settings: 'wght' 100;">support_agent</span>
+</div>
+</body></html>

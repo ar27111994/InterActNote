@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#00BCD4",
+              "outline-variant": "#3E3E3E",
+              "surface-container-low": "#252525",
+              "on-tertiary-fixed-variant": "#693c00",
+              "inverse-primary": "#9acbff",
+              "on-secondary-container": "#000000",
+              "tertiary-container": "#985900",
+              "on-surface-variant": "#BDBDBD",
+              "surface-container-lowest": "#1E1E1E",
+              "on-secondary": "#000000",
+              "inverse-on-surface": "#121212",
+              "on-primary-fixed-variant": "#004a78",
+              "primary-container": "#1B6CA8",
+              "on-background": "#FFFFFF",
+              "primary-fixed": "#cfe5ff",
+              "on-tertiary-container": "#ffe3cb",
+              "inverse-surface": "#f1f1f1",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "surface-container": "#2A2A2A",
+              "surface-container-high": "#333333",
+              "surface-bright": "#3E3E3E",
+              "tertiary": "#764400",
+              "on-tertiary": "#ffffff",
+              "error-container": "#ffdad6",
+              "outline": "#717881",
+              "surface-container-highest": "#454545",
+              "secondary-fixed": "#a1efff",
+              "secondary-fixed-dim": "#44d8f1",
+              "on-primary-container": "#FFFFFF",
+              "surface-dim": "#121212",
+              "surface-tint": "#1B6CA8",
+              "tertiary-fixed-dim": "#ffb86f",
+              "background": "#121212",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary-fixed": "#001d34",
+              "on-surface": "#FFFFFF",
+              "secondary": "#00BCD4",
+              "tertiary-fixed": "#ffdcbe",
+              "on-secondary-fixed-variant": "#004e59",
+              "primary": "#1B6CA8",
+              "surface": "#1E1E1E",
+              "surface-variant": "#2A2A2A",
+              "error": "#CF6679",
+              "on-primary": "#FFFFFF",
+              "primary-fixed-dim": "#9acbff",
+              "on-secondary-fixed": "#001f25"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: repeating-linear-gradient(transparent, transparent 31px, rgba(255, 255, 255, 0.05) 31px, rgba(255, 255, 255, 0.05) 32px);
+            background-size: 100% 32px;
+        }
+        .editorial-margin {
+            border-left: 2px solid rgba(0, 188, 212, 0.3);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-6 py-4 border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container transition-colors scale-95 active:duration-100 p-2 rounded-full">
+<span class="material-symbols-outlined text-secondary">arrow_back</span>
+</button>
+<h1 class="tracking-wider font-bold text-on-surface uppercase font-headline">INTERACTNOTE</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-on-primary-container font-bold border-2 border-surface">
+                AA
+            </div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto pb-32">
+<!-- Contact Header Section -->
+<section class="px-6 pt-10 pb-8 flex flex-col items-center text-center">
+<!-- Large Avatar -->
+<div class="w-24 h-24 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary text-3xl font-headline font-bold mb-6 shadow-xl shadow-primary/20">
+                AA
+            </div>
+<h2 class="text-4xl font-headline font-bold text-on-surface mb-1">Alara Aris</h2>
+<p class="text-lg text-on-surface-variant font-medium mb-8">+1 (555) 123-9876</p>
+<!-- Stats Row -->
+<div class="flex gap-12 mb-10">
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-secondary">5</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant/70 font-bold">Notes</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-secondary">2</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant/70 font-bold">Recordings</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-2xl font-headline font-bold text-secondary">18</span>
+<span class="text-xs uppercase tracking-widest text-on-surface-variant/70 font-bold">Calls</span>
+</div>
+</div>
+<!-- Quick Action Strip -->
+<div class="flex gap-4">
+<button class="w-14 h-14 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm hover:bg-surface-container transition-colors border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-14 h-14 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm hover:bg-surface-container transition-colors border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="sms">sms</span>
+</button>
+<button class="w-14 h-14 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm hover:bg-surface-container transition-colors border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<button class="w-14 h-14 rounded-xl bg-surface-container-lowest flex items-center justify-center text-on-surface-variant shadow-sm hover:bg-surface-container transition-colors border border-outline-variant/10">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</section>
+<!-- Tabs Section -->
+<section class="px-6 mb-8">
+<div class="flex gap-8 border-b border-outline-variant/20">
+<button class="pb-4 text-sm font-bold text-secondary border-b-2 border-secondary">Notes</button>
+<button class="pb-4 text-sm font-medium text-on-surface-variant/60 hover:text-on-surface transition-colors">Recordings</button>
+<button class="pb-4 text-sm font-medium text-on-surface-variant/60 hover:text-on-surface transition-colors">Call History</button>
+</div>
+</section>
+<!-- Notes Content -->
+<section class="px-6 space-y-6">
+<!-- Note Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden group hover:bg-surface-container-low transition-colors border border-outline-variant/5">
+<div class="editorial-margin absolute left-0 top-0 h-full"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-bold text-xl text-on-surface">Quarterly Review Prep</h3>
+<span class="text-xs text-on-surface-variant">2h ago</span>
+</div>
+<div class="notepad-lines min-h-[96px] text-on-surface-variant text-sm leading-[32px]">
+                    Discussed the expansion of the digital curator project. Alara suggested we focus on tonal depth for the next sprint. Need to follow up on the typography hierarchy.
+                </div>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-[10px] font-bold uppercase tracking-tighter text-on-surface-variant rounded">Project Alpha</span>
+</div>
+</div>
+<!-- Note Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden group hover:bg-surface-container-low transition-colors border border-outline-variant/5">
+<div class="editorial-margin absolute left-0 top-0 h-full"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-bold text-xl text-on-surface">Gift Ideas</h3>
+<span class="text-xs text-on-surface-variant">Yesterday</span>
+</div>
+<div class="notepad-lines min-h-[64px] text-on-surface-variant text-sm leading-[32px]">
+                    Mentioned she loves minimalist ceramic vases. Specifically looking for textured matte finishes in neutral tones.
+                </div>
+</div>
+<!-- Note Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm relative overflow-hidden group hover:bg-surface-container-low transition-colors border border-outline-variant/5">
+<div class="editorial-margin absolute left-0 top-0 h-full"></div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline font-bold text-xl text-on-surface">Feedback on UI Layout</h3>
+<span class="text-xs text-on-surface-variant">Oct 24</span>
+</div>
+<div class="notepad-lines min-h-[128px] text-on-surface-variant text-sm leading-[32px]">
+                    - The bento grid feels too cluttered.<br/>
+                    - Increase editorial breathing room between cards.<br/>
+                    - Shift to tonal backgrounds instead of solid borders.<br/>
+                    - Space Grotesk is the right choice for the headlines.
+                </div>
+<div class="mt-4 flex gap-2">
+<span class="px-2 py-1 bg-secondary/10 text-[10px] font-bold uppercase tracking-tighter text-secondary rounded">Design</span>
+<span class="px-2 py-1 bg-error/10 text-[10px] font-bold uppercase tracking-tighter text-error rounded">Urgent</span>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB -->
+<a class="fixed right-6 bottom-24 w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform z-50" href="{{DATA:SCREEN:SCREEN_37}}">
+<span class="material-symbols-outlined text-2xl">add</span>
+</a>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-background/90 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.3)] z-50 border-t border-outline-variant/10">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="{{DATA:SCREEN:SCREEN_22}}">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-xs font-medium Inter">Notes</span>
+</a>
+<div class="flex flex-col items-center justify-center text-secondary font-bold bg-secondary/10 rounded-xl px-4 py-1 Active: scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="contacts" style="font-variation-settings: 'FILL' 1;">contacts</span>
+<span class="text-xs font-medium Inter">Contacts</span>
+</div>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="{{DATA:SCREEN:SCREEN_39}}">
+<span class="material-symbols-outlined" data-icon="call_log">call_log</span>
+<span class="text-xs font-medium Inter">Calls</span>
+</a>
+</nav>
+</body></html>

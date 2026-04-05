@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>S11 Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#1B6CA8",
+          "background-light": "#f6f7f8",
+          "background-dark": "#121a20",
+        },
+        fontFamily: {
+          "display": ["Space Grotesk"],
+          "body": ["Inter"]
+        },
+        borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+      },
+    },
+  }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.1) 32px);
+            background-size: 100% 32px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light font-body text-slate-900 selection:bg-primary/20">
+<!-- TopAppBar -->
+<header class="bg-slate-50 dark:bg-slate-900 docked full-width top-0 z-50 shadow-sm dark:shadow-none flex items-center justify-between px-6 py-4 w-full sticky">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 dark:text-slate-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors p-2 rounded-full">arrow_back</button>
+<h1 class="font-display font-bold tracking-tight text-xl text-primary">InterActNote</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-primary font-semibold font-label text-sm px-3 py-1 bg-primary/10 rounded-full">Settings</span>
+<div class="w-10 h-10 rounded-full border border-outline-variant bg-surface-container-high overflow-hidden">
+<img alt="User Profile" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnjRuoKHnSzrVJXft0XMS9quuHuio5Qze_An4WAmU30dyDq5cil15MAoI-iaufMuE4nenljCFRO9M7JVGCXZmfU7cOvTsVqp4Vfm-bSd7weXz-82cxB-ElWCo3aKxemZSNl_8EohoFEx1B2Ts-p41_XgFFNiNObiKILxyUy2Zwv8lEy7e-lL8ma5Ds0htN_5TJsizZ5NQwnqz3w06Ge01FuFDHM5JUoSBPKQKhr8-4UfS0jwr8-g9TRHrWs-d1phHE3MtSBL8PInVQ"/>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 pt-8 pb-32">
+<!-- Account Card (Editorial Layering) -->
+<section class="mb-10 relative">
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0_8px_32px_rgba(0,83,135,0.06)] border border-outline-variant/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-on-primary text-2xl font-headline font-bold">
+                            JD
+                        </div>
+<div>
+<h2 class="font-display text-2xl font-bold tracking-tight text-primary">Account</h2>
+<p class="text-on-surface-variant">john.doe@nexusmail.com</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="px-6 py-2.5 bg-surface-container-high text-on-surface font-medium rounded-lg hover:bg-surface-variant transition-all active:scale-95">Sign Out</button>
+<button class="px-6 py-2.5 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-all active:scale-95 shadow-sm">Delete Account</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Settings Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Appearance Section -->
+<section class="md:col-span-7 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">palette</span>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface-variant text-[11px]">Appearance</h3>
+</div>
+<div class="space-y-8">
+<!-- Theme Selector -->
+<div>
+<label class="block text-sm font-medium text-on-surface-variant mb-3">Theme</label>
+<div class="grid grid-cols-3 gap-3 p-1 bg-surface-container rounded-full">
+<button class="py-2 px-4 rounded-full text-sm font-medium bg-white text-primary shadow-sm transition-all">Light</button>
+<button class="py-2 px-4 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-all">Dark</button>
+<button class="py-2 px-4 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-high transition-all">System</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<!-- Popup Position -->
+<div>
+<label class="block text-sm font-medium text-on-surface-variant mb-3">Popup position</label>
+<select class="w-full bg-surface-container-low border-none border-b-2 border-primary rounded-t-lg focus:ring-0 text-sm py-3">
+<option>Top</option>
+<option selected="">Center</option>
+<option>Bottom</option>
+</select>
+</div>
+<!-- Popup Size -->
+<div>
+<label class="block text-sm font-medium text-on-surface-variant mb-3">Popup size</label>
+<div class="flex gap-2">
+<button class="flex-1 py-2 text-xs border border-outline-variant/30 rounded-lg hover:border-secondary transition-colors">Compact</button>
+<button class="flex-1 py-2 text-xs bg-primary text-white rounded-lg font-semibold">Normal</button>
+<button class="flex-1 py-2 text-xs border border-outline-variant/30 rounded-lg hover:border-secondary transition-colors">Large</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Voice & Quality Section -->
+<section class="md:col-span-5 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">mic</span>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface-variant text-[11px]">Audio &amp; Voice</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-medium text-on-surface-variant mb-3">Recording quality</label>
+<div class="space-y-2">
+<div class="flex items-center justify-between p-3 bg-primary/5 rounded-lg border-l-4 border-primary">
+<span class="text-sm font-medium">High</span>
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-3 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<span class="text-sm">Normal</span>
+</div>
+<div class="flex items-center justify-between p-3 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<span class="text-sm">Low</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interaction Behavior -->
+<section class="md:col-span-12 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-sm notepad-lines">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary">gesture</span>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface-variant text-[11px]">Interaction Rules</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<!-- Grace Period -->
+<div>
+<label class="block text-xs font-bold text-primary uppercase tracking-tighter mb-4">Grace period duration</label>
+<div class="flex items-center gap-4">
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" max="3" min="0" step="1" type="range" value="1"/>
+<span class="text-sm font-display font-bold text-white bg-primary px-3 py-1 rounded-full">15s</span>
+</div>
+<p class="mt-2 text-[10px] text-on-surface-variant">Time to cancel automatic popup triggers.</p>
+</div>
+<!-- Auto-popup Trigger -->
+<div>
+<label class="block text-xs font-bold text-primary uppercase tracking-tighter mb-4">Auto-popup trigger</label>
+<select class="w-full bg-transparent border-none border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-2">
+<option>All contacts</option>
+<option selected="">Contacts with notes only</option>
+<option>All numbers</option>
+</select>
+</div>
+<!-- Deactivated Notes -->
+<div class="flex items-center justify-between gap-4 py-2 border-b border-outline-variant/10">
+<div>
+<span class="block text-sm font-medium">Show deactivated notes</span>
+<span class="text-[10px] text-on-surface-variant">Include archived notes in popups</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- System & Sync -->
+<section class="md:col-span-6 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">sync</span>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface-variant text-[11px]">System &amp; Sync</h3>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Sync frequency</span>
+<span class="text-sm text-primary font-bold">Every hour</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Storage threshold</span>
+<span class="text-sm text-error font-bold">80%</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Language</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="text-sm">English (System)</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Preferences -->
+<section class="md:col-span-6 bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">sort</span>
+<h3 class="font-headline text-lg font-bold uppercase tracking-widest text-on-surface-variant text-[11px]">Preferences</h3>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Snooze duration</span>
+<span class="text-sm text-primary font-bold">10 min</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-medium">Contact sort order</span>
+<span class="text-sm text-on-surface-variant">Last interaction</span>
+</div>
+<div class="flex justify-between items-center pt-2">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary/10 text-primary font-bold rounded-lg hover:bg-primary/20 transition-all group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">download</span>
+                            Export My Data
+                        </button>
+</div>
+</div>
+</section>
+<!-- About Section (Asymmetric Editorial Style) -->
+<section class="md:col-span-12 mt-4">
+<div class="flex flex-col md:flex-row gap-8 items-start">
+<div class="md:w-1/3">
+<h3 class="font-headline text-4xl font-extrabold tracking-tighter text-outline-variant opacity-40 mb-2">ABOUT</h3>
+<p class="text-on-surface-variant text-sm">InterActNote v2.4.1 (Stable)<br/>Built for deep connection management.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<a class="flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="font-medium">Privacy Policy</span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-low hover:bg-surface-container-high rounded-xl transition-all" href="#">
+<span class="font-medium">Open Source Licenses</span>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-8px_32px_rgba(0,83,135,0.06)] z-50">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined mb-1">contact_page</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined mb-1">call</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Calls</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1.5 hover:text-blue-600 dark:hover:text-blue-300" href="#">
+<span class="material-symbols-outlined mb-1">description</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-xl px-4 py-1.5" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Settings</span>
+</a>
+</nav>
+<!-- Floating Background Decoration -->
+<div class="fixed top-1/4 -right-20 w-80 h-80 bg-secondary/5 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-1/4 -left-20 w-64 h-64 bg-primary/5 rounded-full blur-[80px] -z-10 pointer-events-none"></div>
+</body></html>

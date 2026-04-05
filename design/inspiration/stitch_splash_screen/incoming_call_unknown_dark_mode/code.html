@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c0c7d1",
+              "on-secondary-fixed": "#001f25",
+              "primary-container": "#1b6ca8",
+              "secondary": "#006876",
+              "primary-fixed-dim": "#9acbff",
+              "on-tertiary-fixed-variant": "#693c00",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#9acbff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#44d8f1",
+              "tertiary-container": "#985900",
+              "on-primary-fixed-variant": "#004a78",
+              "tertiary-fixed-dim": "#ffb86f",
+              "primary": "#005387",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcbe",
+              "surface-variant": "#e2e2e2",
+              "on-tertiary-container": "#ffe3cb",
+              "on-primary-fixed": "#001d34",
+              "on-background": "#1a1c1c",
+              "on-secondary-fixed-variant": "#004e59",
+              "outline": "#717881",
+              "on-surface-variant": "#414750",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "inverse-on-surface": "#f1f1f1",
+              "surface-container-low": "#f3f3f3",
+              "secondary-container": "#58e6ff",
+              "primary-fixed": "#cfe5ff",
+              "background": "#f9f9f9",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-container": "#006573",
+              "surface-container": "#eeeeee",
+              "on-tertiary": "#ffffff",
+              "on-surface": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "on-primary-container": "#d9e9ff",
+              "surface-tint": "#02629e",
+              "secondary-fixed": "#a1efff",
+              "inverse-surface": "#2f3131",
+              "error": "#ba1a1a",
+              "tertiary": "#764400",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #121212;
+        }
+        .call-gradient {
+            background: radial-gradient(circle at top, rgba(0, 83, 135, 0.15) 0%, rgba(18, 18, 18, 0) 70%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<title>Incoming Call - Unknown (Dark)</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-white flex flex-col min-h-screen overflow-hidden">
+<!-- Top Status Bar Simulation -->
+<div class="w-full px-8 py-4 flex justify-between items-center z-10">
+<span class="text-xs font-label tracking-widest opacity-50 uppercase">InterAct Intelligence Live</span>
+<span class="material-symbols-outlined text-sm opacity-50" data-icon="signal_cellular_alt">signal_cellular_alt</span>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center relative call-gradient">
+<!-- Animated Pulse Placeholder (Conceptual) -->
+<div class="absolute inset-0 flex items-center justify-center -z-10 opacity-20">
+<div class="w-96 h-96 rounded-full border border-primary/30 scale-150"></div>
+<div class="absolute w-64 h-64 rounded-full border border-primary/20 scale-125"></div>
+</div>
+<!-- Identity Section -->
+<div class="text-center z-20 px-6">
+<div class="mb-8 relative inline-block">
+<div class="w-32 h-32 rounded-full bg-surface-container-highest/10 flex items-center justify-center border border-white/5 shadow-2xl">
+<span class="material-symbols-outlined text-6xl text-outline-variant" data-icon="person">person</span>
+</div>
+<!-- Mini Intelligence Icon Badge -->
+<div class="absolute bottom-0 right-0 w-10 h-10 rounded-full bg-[#00BCD4] flex items-center justify-center shadow-lg border-2 border-[#121212]">
+<span class="material-symbols-outlined text-black text-xl" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+</div>
+<h1 class="font-headline text-4xl font-bold tracking-tight mb-2">+1 234 567 8901</h1>
+<p class="text-secondary-fixed-dim font-label text-sm uppercase tracking-[0.2em] mb-12">Incoming Call</p>
+<!-- Intelligence Card -->
+<div class="glass-panel rounded-full p-1 pl-1 pr-6 flex items-center gap-4 max-w-sm mx-auto border border-white/10">
+<div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#00BCD4]" data-icon="search_off">search_off</span>
+</div>
+<div class="text-left">
+<p class="text-xs font-label uppercase tracking-wider text-white/40 leading-none mb-1">Status</p>
+<p class="text-sm font-medium text-white/80">No intelligence found</p>
+</div>
+</div>
+</div>
+<!-- Call Actions Container -->
+<div class="fixed bottom-0 left-0 w-full p-10 flex flex-col items-center gap-12 z-30">
+<!-- Mid Action -->
+<button class="flex flex-col items-center gap-2 group">
+<div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center transition-all group-active:scale-90 border border-white/10 group-hover:bg-white/10">
+<span class="material-symbols-outlined text-white/70" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<span class="text-[10px] font-label uppercase tracking-widest text-white/50">Message</span>
+</button>
+<!-- Primary Actions Row -->
+<div class="w-full max-w-md flex justify-around items-center">
+<!-- Decline -->
+<div class="flex flex-col items-center gap-4">
+<button class="w-20 h-20 rounded-full bg-error flex items-center justify-center shadow-xl shadow-error/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="call_end" style="font-variation-settings: 'FILL' 1;">call_end</span>
+</button>
+<span class="text-xs font-label font-semibold text-white/60 uppercase tracking-widest">Decline</span>
+</div>
+<!-- Accept -->
+<div class="flex flex-col items-center gap-4">
+<button class="w-20 h-20 rounded-full bg-secondary flex items-center justify-center shadow-xl shadow-secondary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<span class="text-xs font-label font-semibold text-white/60 uppercase tracking-widest">Accept</span>
+</div>
+</div>
+<!-- Home Indicator Area -->
+<div class="w-32 h-1.5 bg-white/20 rounded-full mt-4"></div>
+</div>
+</main>
+<!-- Background Decorative Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-20">
+<div class="absolute top-[10%] left-[5%] w-64 h-64 bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[20%] right-[5%] w-80 h-80 bg-secondary/10 blur-[150px] rounded-full"></div>
+</div>
+</body></html>

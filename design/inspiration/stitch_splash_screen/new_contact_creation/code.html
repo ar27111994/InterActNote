@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - New Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#c0c7d1",
+                "surface": "#f9f9f9",
+                "on-secondary-fixed-variant": "#004e59",
+                "on-primary": "#ffffff",
+                "primary-container": "#1b6ca8",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#a1efff",
+                "tertiary-fixed-dim": "#ffb86f",
+                "secondary-container": "#58e6ff",
+                "on-error": "#ffffff",
+                "on-secondary-container": "#006573",
+                "inverse-primary": "#9acbff",
+                "on-secondary": "#ffffff",
+                "on-background": "#1a1c1c",
+                "surface-container-highest": "#e2e2e2",
+                "surface-variant": "#e2e2e2",
+                "secondary-fixed-dim": "#44d8f1",
+                "tertiary": "#764400",
+                "on-tertiary-fixed": "#2c1600",
+                "on-primary-container": "#d9e9ff",
+                "on-primary-fixed-variant": "#004a78",
+                "surface-bright": "#f9f9f9",
+                "surface-container-low": "#f3f3f3",
+                "on-secondary-fixed": "#001f25",
+                "primary-fixed": "#cfe5ff",
+                "on-surface": "#1a1c1c",
+                "inverse-on-surface": "#f1f1f1",
+                "tertiary-fixed": "#ffdcbe",
+                "inverse-surface": "#2f3131",
+                "outline": "#717881",
+                "error": "#ba1a1a",
+                "background": "#f9f9f9",
+                "surface-dim": "#dadada",
+                "on-surface-variant": "#414750",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#9acbff",
+                "primary": "#005387",
+                "surface-container-high": "#e8e8e8",
+                "on-tertiary-container": "#ffe3cb",
+                "secondary": "#006876",
+                "surface-tint": "#02629e",
+                "tertiary-container": "#985900",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#001d34",
+                "error-container": "#ffdad6",
+                "surface-container": "#eeeeee",
+                "on-tertiary-fixed-variant": "#693c00"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .notepad-lines {
+            background-image: linear-gradient(rgba(192, 199, 209, 0.15) 1px, transparent 1px);
+            background-size: 100% 2rem;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen">
+<!-- TopAppBar Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-surface dark:bg-slate-900">
+<button class="text-blue-800 dark:text-blue-400 font-medium transition-colors hover:bg-blue-50 dark:hover:bg-blue-900/30 px-3 py-1 rounded-lg active:scale-95 duration-200">
+            Cancel
+        </button>
+<h1 class="font-headline font-bold text-lg dark:text-white">New Contact</h1>
+<button class="text-blue-800 dark:text-blue-400 font-bold transition-colors hover:bg-blue-50 dark:hover:bg-blue-900/30 px-3 py-1 rounded-lg active:scale-95 duration-200">
+            Save
+        </button>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-4 max-w-2xl mx-auto space-y-10">
+<!-- Profile Photo Section: Editorial Asymmetry -->
+<section class="relative flex justify-center mb-12">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden bg-surface-container-high border-2 border-outline-variant/20 shadow-sm flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-outline text-5xl">person</span>
+<img class="hidden w-full h-full object-cover" data-alt="High-end professional business portrait profile placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_U9l3buN9qTpLLg__HplSARUBCLaimOoD6iDGCHPfqn6gT6_9_A81f3z2yjxc9whDZ2Bl81ObZ9UQXa3AVx00RY9DH51K5kn7kbY0QHK3c0H0qtxnV8jgu4y2Z0zwE6wCCo-F6NRCqfY3g7EbZNQIfG2MWseAPE6yQPxqMnxyUyhTsGHioCEfgLVk65Z9TIxdyPcf4Arh5ai_Tcf0Sp27Q3G-AtSVTTd1J_BbMPEBIUI8alDMxq-zeBC-OeqzLzMeHV2nQAE_SBn"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform z-20">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+<!-- Decorative element for editorial feel -->
+<div class="absolute -top-4 -left-4 w-40 h-40 border border-primary/10 rounded-full -z-0"></div>
+</div>
+</section>
+<!-- Form Layout: Material Minimal Approach -->
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Full Name -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant mb-1 font-bold">Full Name</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 transition-all px-0 py-2 text-lg font-medium placeholder:text-outline-variant/60" placeholder="e.g. Julianna Vane" type="text"/>
+</div>
+<!-- Company -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant mb-1 font-bold">Company</label>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 transition-all px-0 py-2 text-lg font-medium placeholder:text-outline-variant/60" placeholder="Nexus Dynamics" type="text"/>
+</div>
+<!-- Phone Number -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant mb-1 font-bold">Phone Number</label>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-sm">call</span>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 transition-all px-0 py-2 text-lg font-medium placeholder:text-outline-variant/60" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<!-- Email -->
+<div class="relative group">
+<label class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant mb-1 font-bold">Email Address</label>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-3 text-sm">mail</span>
+<input class="w-full bg-surface-container-high border-0 border-b-2 border-primary/20 focus:border-primary focus:ring-0 transition-all px-0 py-2 text-lg font-medium placeholder:text-outline-variant/60" placeholder="contact@nexus.com" type="email"/>
+</div>
+</div>
+</div>
+<!-- Tags Section: Chips Logic -->
+<section class="space-y-4 pt-4">
+<h3 class="font-headline text-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">label</span>
+                    Relationship Tags
+                </h3>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-medium text-xs border border-secondary/10 hover:bg-secondary-container/80 transition-colors" type="button">VIP</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-xs hover:bg-secondary-container/30 transition-colors" type="button">Client</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-xs hover:bg-secondary-container/30 transition-colors" type="button">Design</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-xs hover:bg-secondary-container/30 transition-colors" type="button">Priority</button>
+<button class="px-4 py-1.5 rounded-full border border-dashed border-outline-variant text-outline flex items-center gap-1 text-xs hover:border-primary hover:text-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+                        New Tag
+                    </button>
+</div>
+</section>
+<!-- Relationship Context: Lined Notepad Editor -->
+<section class="pt-6 space-y-3">
+<label class="block font-label text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Meeting Notes &amp; Context</label>
+<div class="relative rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm">
+<textarea class="w-full p-6 notepad-lines bg-surface-container-lowest border-0 focus:ring-0 text-on-surface font-body leading-[2rem] placeholder:text-outline-variant/40 resize-none" placeholder="Start typing notes about this contact..." rows="6"></textarea>
+<div class="absolute bottom-4 right-4 text-[10px] font-label text-outline-variant uppercase tracking-widest">Nexus Blue • InterActNote</div>
+</div>
+</section>
+</form>
+<!-- Bento Grid Feature Card: Metadata -->
+<div class="grid grid-cols-3 gap-4">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-6 rounded-full text-on-primary flex flex-col justify-between shadow-lg">
+<span class="material-symbols-outlined text-3xl opacity-50">auto_awesome</span>
+<div>
+<h4 class="font-headline font-bold text-lg leading-tight">Smart Follow-up</h4>
+<p class="text-[10px] font-label uppercase tracking-widest opacity-80 mt-1">AI-Powered Interaction Reminders</p>
+</div>
+</div>
+<div class="col-span-1 bg-secondary-container p-6 rounded-full text-on-secondary-container flex items-center justify-center">
+<div class="text-center">
+<div class="font-headline font-bold text-2xl tracking-tighter">72h</div>
+<div class="text-[8px] font-label uppercase tracking-widest opacity-70">SLA Target</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell: Suppression Check Passed (Home ecosystem) -->
+<!-- As this is a 'New Contact' screen (task-focused), standard shell logic might suggest suppression, but user requested consistent identity -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-white dark:bg-slate-950 shadow-lg dark:shadow-none border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-900 dark:text-cyan-100 rounded-2xl px-5 py-1.5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contacts</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Contacts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 hover:text-blue-600 dark:hover:text-blue-300">
+<span class="material-symbols-outlined">history</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Recents</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 hover:text-blue-600 dark:hover:text-blue-300">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1.5 hover:text-blue-600 dark:hover:text-blue-300">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Settings</span>
+</div>
+</footer>
+<!-- Glassmorphic Draggable Overlay Card (Contextual helper) -->
+<div class="fixed bottom-24 right-6 w-64 glass-panel p-5 rounded-full border border-white/40 shadow-xl hidden md:block">
+<div class="w-8 h-1 bg-outline-variant/30 rounded-full mx-auto mb-4"></div>
+<div class="flex items-start gap-3">
+<div class="p-2 bg-primary/10 rounded-full text-primary">
+<span class="material-symbols-outlined text-sm">lightbulb</span>
+</div>
+<div>
+<h5 class="text-[11px] font-bold text-primary uppercase tracking-wider mb-1">Editor Pro-Tip</h5>
+<p class="text-[12px] text-on-surface-variant font-medium leading-relaxed">Mention a specific project in notes to automatically link this contact to task flows.</p>
+</div>
+</div>
+</div>
+</body></html>

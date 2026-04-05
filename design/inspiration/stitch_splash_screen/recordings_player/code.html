@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - Call Recordings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#414750",
+              "on-secondary-container": "#006573",
+              "tertiary-fixed-dim": "#ffb86f",
+              "secondary-fixed-dim": "#44d8f1",
+              "outline": "#717881",
+              "surface-variant": "#e2e2e2",
+              "background": "#f9f9f9",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "surface-bright": "#f9f9f9",
+              "tertiary": "#764400",
+              "on-tertiary-fixed": "#2c1600",
+              "on-tertiary": "#ffffff",
+              "outline-variant": "#c0c7d1",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#cfe5ff",
+              "tertiary-container": "#985900",
+              "on-primary-container": "#d9e9ff",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#001d34",
+              "primary-container": "#1b6ca8",
+              "error": "#ba1a1a",
+              "surface-container-low": "#f3f3f3",
+              "surface-container-high": "#e8e8e8",
+              "on-background": "#1a1c1c",
+              "surface-container": "#eeeeee",
+              "primary-fixed-dim": "#9acbff",
+              "tertiary-fixed": "#ffdcbe",
+              "error-container": "#ffdad6",
+              "surface-tint": "#02629e",
+              "surface": "#f9f9f9",
+              "on-secondary-fixed": "#001f25",
+              "secondary-fixed": "#a1efff",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#004e59",
+              "inverse-primary": "#9acbff",
+              "on-primary-fixed-variant": "#004a78",
+              "primary": "#005387",
+              "on-tertiary-container": "#ffe3cb",
+              "on-primary": "#ffffff",
+              "secondary-container": "#58e6ff",
+              "on-tertiary-fixed-variant": "#693c00",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary": "#006876",
+              "on-surface": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "inverse-surface": "#2f3131"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .waveform-bar {
+            @apply bg-outline-variant w-1 rounded-full;
+        }
+        .waveform-bar.active {
+            @apply bg-primary;
+        }
+        .pulse-red {
+            box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-[#F9F9F9] dark:bg-[#1A1C1C]">
+<div class="flex justify-between items-center h-16 px-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-[#005387] dark:text-[#58E6FF] active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-[#005387] dark:text-[#58E6FF]">InterActNote</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[#444748] dark:text-[#C4C7C8] font-['Space_Grotesk'] font-bold text-sm">Alex Sterling</span>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant/15">
+<span class="text-on-secondary-container text-xs font-bold">AS</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-44 px-4 max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+<!-- Contact Sidebar (Left Column) -->
+<aside class="hidden lg:flex flex-col w-80 shrink-0 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-full shadow-2xl shadow-[#005387]/05 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full mb-4 relative overflow-hidden ring-4 ring-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male business professional" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhNyW-Gpc7czr76VZP8opMCqYWAmiTGh13lKRD1qrkieDnKH1tum-vWoML4fzghfzDMXKLm1YKShyj0-oYkC6eXd2ddMhKcEqnBM2EsWWxtW-lmO8bhDVareYWzzbT1X-uar3pZK8U9z0CBUdbOCXgYuY8sx6vAW0t83o4tPaSBg8OPQIxb2ocYCYFZvZ-Uqvfd98vD62kH-zZVCC92svHuGOTb0vMbkOgSNjWg__mojbkd8NlJtgP7IIHr99MTvig04joQezHQm34"/>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface">Marcus Thorne</h2>
+<p class="text-on-surface-variant text-sm mt-1">Global Director, Arcturus Systems</p>
+<div class="flex gap-2 mt-6 w-full">
+<button class="flex-1 bg-primary text-on-primary py-2 px-4 rounded-xl text-sm font-medium hover:bg-primary-container transition-colors">Call</button>
+<button class="flex-1 bg-surface-container-high text-on-surface-variant py-2 px-4 rounded-xl text-sm font-medium hover:bg-surface-variant transition-colors">Message</button>
+</div>
+</div>
+<nav class="bg-surface-container-low rounded-full p-2">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#444748] hover:bg-surface-container-high transition-transform hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-sm font-medium">Meeting Notes</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-[#1B6CA8] text-white font-bold transition-transform hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">mic</span>
+<span class="text-sm">Recordings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-[#444748] hover:bg-surface-container-high transition-transform hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Insights</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Area (Right/Center Column) -->
+<section class="flex-1">
+<div class="flex items-center justify-between mb-8">
+<div>
+<span class="font-label text-[11px] uppercase tracking-widest text-secondary font-bold">Archives</span>
+<h3 class="font-headline text-3xl font-bold mt-1">Call Recordings</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-error-container rounded-lg">
+<span class="w-2 h-2 bg-error rounded-full pulse-red"></span>
+<span class="text-on-error-container text-xs font-bold font-label uppercase">Recording Live</span>
+</div>
+</div>
+</div>
+<!-- Recordings Grid / Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Active/Live Recording Card -->
+<div class="md:col-span-2 bg-surface-container-lowest p-6 rounded-full border-l-4 border-error shadow-xl shadow-error/5 relative group cursor-pointer overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">graphic_eq</span>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-error font-bold text-xs font-label uppercase tracking-wider">Session Active • 04:12</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-1">Q4 Strategy Sync</h4>
+<p class="text-on-surface-variant text-sm">Started today at 2:15 PM</p>
+</div>
+<button class="w-12 h-12 rounded-full bg-error text-on-error flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">stop</span>
+</button>
+</div>
+<div class="mt-6 flex items-end gap-1 h-12">
+<!-- Waveform visualization -->
+<div class="waveform-bar active h-4"></div>
+<div class="waveform-bar active h-8"></div>
+<div class="waveform-bar active h-6"></div>
+<div class="waveform-bar active h-10"></div>
+<div class="waveform-bar active h-4"></div>
+<div class="waveform-bar active h-7"></div>
+<div class="waveform-bar active h-12"></div>
+<div class="waveform-bar active h-5"></div>
+<div class="waveform-bar active h-9"></div>
+<div class="waveform-bar active h-3"></div>
+<div class="waveform-bar active h-11"></div>
+<div class="waveform-bar bg-outline-variant h-4"></div>
+<div class="waveform-bar bg-outline-variant h-6"></div>
+<div class="waveform-bar bg-outline-variant h-5"></div>
+<div class="waveform-bar bg-outline-variant h-8"></div>
+</div>
+</div>
+<!-- Past Recordings List -->
+<div class="bg-surface-container-lowest p-5 rounded-full hover:bg-surface-container transition-colors cursor-pointer group shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">play_arrow</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface group-hover:text-primary transition-colors">Contract Review</h4>
+<p class="text-xs text-on-surface-variant font-label">Oct 24, 2023 • 12:45 PM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface-variant">15:24</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-full hover:bg-surface-container transition-colors cursor-pointer group shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">play_arrow</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface group-hover:text-primary transition-colors">Pricing Negotiation</h4>
+<p class="text-xs text-on-surface-variant font-label">Oct 22, 2023 • 09:15 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface-variant">28:10</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-full hover:bg-surface-container transition-colors cursor-pointer group shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">play_arrow</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface group-hover:text-primary transition-colors">Initial Discovery</h4>
+<p class="text-xs text-on-surface-variant font-label">Oct 18, 2023 • 03:30 PM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface-variant">42:05</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-full hover:bg-surface-container transition-colors cursor-pointer group shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">play_arrow</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface group-hover:text-primary transition-colors">Follow-up Call</h4>
+<p class="text-xs text-on-surface-variant font-label">Oct 15, 2023 • 11:00 AM</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-sm font-bold text-on-surface-variant">08:12</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Audio Player -->
+<footer class="fixed bottom-0 left-0 w-full z-50">
+<!-- Player Bar with Backdrop Blur -->
+<div class="mx-auto max-w-5xl mb-6 px-4">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-full p-4 border border-outline-variant/15 shadow-2xl shadow-primary/10">
+<!-- Track Title Mobile -->
+<div class="md:hidden text-center mb-4">
+<p class="text-xs font-bold font-label uppercase text-secondary">Now Playing</p>
+<h5 class="text-sm font-bold text-on-surface truncate">Pricing Negotiation - Oct 22</h5>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-4 lg:gap-8">
+<!-- Title & Controls (Left) -->
+<div class="hidden md:flex items-center gap-4 w-1/4">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">mic</span>
+</div>
+<div class="overflow-hidden">
+<h5 class="text-sm font-bold text-on-surface truncate">Pricing Negotiation</h5>
+<p class="text-[10px] text-on-surface-variant font-label">Oct 22, 2023</p>
+</div>
+</div>
+<!-- Scrubber & Main Controls (Center) -->
+<div class="flex-1 w-full flex flex-col gap-2">
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-bold font-label text-on-surface-variant">08:45</span>
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full relative group cursor-pointer">
+<div class="absolute inset-y-0 left-0 w-[45%] bg-primary rounded-full"></div>
+<div class="absolute top-1/2 left-[45%] -translate-y-1/2 w-4 h-4 bg-primary border-2 border-white rounded-full shadow-md scale-0 group-hover:scale-100 transition-transform"></div>
+</div>
+<span class="text-[10px] font-bold font-label text-on-surface-variant">28:10</span>
+</div>
+<div class="flex items-center justify-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">replay_10</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg shadow-primary/20 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">forward_30</span>
+</button>
+</div>
+</div>
+<!-- Extra Actions (Right) -->
+<div class="flex items-center justify-center md:justify-end gap-4 w-full md:w-1/4">
+<div class="flex bg-surface-container-low rounded-lg p-1">
+<button class="px-3 py-1 text-[11px] font-bold font-label text-on-surface-variant hover:text-primary transition-colors">1x</button>
+<button class="px-3 py-1 text-[11px] font-bold font-label bg-white text-primary rounded-md shadow-sm">1.5x</button>
+<button class="px-3 py-1 text-[11px] font-bold font-label text-on-surface-variant hover:text-primary transition-colors">2x</button>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- System Navigation Bar (Mobile) -->
+<nav class="md:hidden bg-[#FFFFFF] dark:bg-[#1A1C1C] border-t border-[#F3F3F3]/10 h-20 shadow-[0_-4px_16px_rgba(0,83,135,0.04)] flex justify-around items-center">
+<button class="flex flex-col items-center justify-center bg-[#58E6FF]/20 text-[#006876] dark:text-[#58E6FF] rounded-xl px-5 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">description</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Notes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Contacts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Insights</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#444748] dark:text-[#C4C7C8] px-5 py-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Settings</span>
+</button>
+</nav>
+</footer>
+</body></html>

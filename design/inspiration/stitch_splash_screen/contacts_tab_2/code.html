@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - Contacts</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-container": "#58e6ff",
+              "outline-variant": "#c0c7d1",
+              "on-primary-fixed": "#001d34",
+              "on-surface": "#1a1c1c",
+              "secondary-fixed": "#a1efff",
+              "on-error-container": "#93000a",
+              "surface-tint": "#02629e",
+              "on-primary-container": "#d9e9ff",
+              "inverse-surface": "#2f3131",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#9acbff",
+              "secondary-fixed-dim": "#44d8f1",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f3f3f3",
+              "outline": "#717881",
+              "surface-variant": "#e2e2e2",
+              "on-error": "#ffffff",
+              "on-tertiary-container": "#ffe3cb",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed": "#001f25",
+              "on-primary": "#ffffff",
+              "surface-dim": "#dadada",
+              "tertiary-fixed": "#ffdcbe",
+              "on-tertiary-fixed-variant": "#693c00",
+              "surface-bright": "#f9f9f9",
+              "on-tertiary-fixed": "#2c1600",
+              "tertiary-container": "#985900",
+              "surface-container": "#eeeeee",
+              "surface": "#f9f9f9",
+              "inverse-on-surface": "#f1f1f1",
+              "primary-fixed-dim": "#9acbff",
+              "on-secondary-container": "#006573",
+              "on-surface-variant": "#414750",
+              "error": "#ba1a1a",
+              "primary": "#005387",
+              "secondary": "#006876",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#004e59",
+              "surface-container-highest": "#e2e2e2",
+              "surface-container-high": "#e8e8e8",
+              "tertiary": "#764400",
+              "primary-container": "#1b6ca8",
+              "primary-fixed": "#cfe5ff",
+              "tertiary-fixed-dim": "#ffb86f",
+              "on-primary-fixed-variant": "#004a78",
+              "background": "#f9f9f9",
+              "on-background": "#1a1c1c"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .alphabet-scrubber::-webkit-scrollbar { display: none; }
+      .alphabet-scrubber { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      /* Lined Notepad Aesthetic for Background */
+      .bg-lined {
+        background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.1) 32px);
+        background-size: 100% 32px;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container/30">
+<!-- TopAppBar -->
+<header class="bg-slate-50 dark:bg-slate-900 sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-outline-variant/15">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile circular avatar with blue border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvdJYX-x4H5cFJSUgulW-dh_4iawWIS5PI3A7CXCWtk8VVYiNrw8ZT9wRwK-XQPmxMo849PtY41Y_HokyakvRWCi2TmJfCdYmN6qUHZRFkL2ARLNSXSJk8MHZ08YpymEljlN_1qwGa3VrOLSOVeHiO9nNgAq8eftiDXRVIwD-627BJrwAGfhGA0gB1xEJx-X8mnRqyWCb1zBlvjzd8nuBP0WiXtMqzI2s6RIfbei0HfdmYtu5gxM1MBMyBcZDZAfQQy9AagOoGYywN"/>
+</div>
+<h1 class="font-['Space_Grotesk'] font-black text-blue-800 dark:text-blue-300 text-2xl tracking-tight">InterActNote</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors Active: scale-95 duration-150">
+<span class="material-symbols-outlined text-blue-700 dark:text-blue-400">search</span>
+</button>
+</div>
+</header>
+<main class="min-h-screen pb-32">
+<!-- Persistent Search Area -->
+<section class="px-6 py-4 bg-surface-container-low/50 backdrop-blur-sm sticky top-[72px] z-30">
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-lg">search</span>
+</div>
+<input class="w-full bg-surface-container-high border-none border-b-2 border-primary focus:ring-0 rounded-t-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/50 transition-all font-medium" placeholder="Search contacts, tags, or notes..." type="text"/>
+</div>
+</section>
+<div class="flex">
+<!-- Contact List -->
+<div class="flex-grow px-6 space-y-6">
+<!-- Group: A -->
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="font-headline font-bold text-primary text-sm tracking-widest uppercase">A</span>
+<div class="h-[1px] flex-grow bg-outline-variant/10"></div>
+</div>
+<!-- Contact Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 hover:shadow-[0_8px_32px_rgba(0,83,135,0.06)] transition-all cursor-pointer border border-transparent hover:border-outline-variant/20 relative group active:bg-surface-container-high" onclick="window.location.href='{{DATA:SCREEN:SCREEN_17}}'">
+<div class="relative">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container p-[2px]">
+<div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+<img alt="Alara Aris" class="w-full h-full object-cover" data-alt="Portrait of a young woman with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlClcDrjB7JYWdqUxN3OFQlITM-U1RT1VfFd_TXKMbKeWwiYJhuvFn65h1L7e5YEvWHy-sN88ee9oFDJkmraDS8kS8KcRL9JfOfzCcS2-GyeE0C1Nqz1mpfdYkcu5nsKLFognlEuPq_cHCdfdRuS7LTyrkLCsTjsQVrMAIgdpHEZNGWLB0_KupSkXSFRgM_G6WgvTlbwqx8Ugnwb0GSWj8QQ9RXxmeSowhKJxlkXV_qVBAuyusZz-e6ynbatmayd-s3W3peAOw3lAi"/>
+</div>
+</div>
+<!-- Note Badge -->
+<div class="absolute top-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-surface-container-lowest ring-2 ring-primary/10"></div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface text-lg">Alara Aris</h3>
+<span class="font-label text-[10px] text-outline font-bold uppercase tracking-tighter">Mobile</span>
+</div>
+<p class="text-on-surface-variant text-sm">+1 (555) 123-9876</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">CLIENT</span>
+<span class="bg-tertiary/10 text-tertiary px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">VIP</span>
+</div>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Group: B -->
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="font-headline font-bold text-primary text-sm tracking-widest uppercase">B</span>
+<div class="h-[1px] flex-grow bg-outline-variant/10"></div>
+</div>
+<!-- Contact Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 hover:shadow-[0_8px_32px_rgba(0,83,135,0.06)] transition-all cursor-pointer border border-transparent hover:border-outline-variant/20 group active:bg-surface-container-high" onclick="window.location.href='{{DATA:SCREEN:contact_benjamin_light}}'">
+<div class="w-14 h-14 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-on-secondary-fixed font-headline font-bold text-xl">
+                            BW
+                        </div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface text-lg">Benjamin Walsh</h3>
+<span class="font-label text-[10px] text-outline font-bold uppercase tracking-tighter">Work</span>
+</div>
+<p class="text-on-surface-variant text-sm">+1 (415) 888-2345</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">PARTNER</span>
+<span class="bg-outline-variant/20 text-on-surface-variant px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">DESIGN</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Group: C -->
+<div class="space-y-3">
+<div class="flex items-center gap-4">
+<span class="font-headline font-bold text-primary text-sm tracking-widest uppercase">C</span>
+<div class="h-[1px] flex-grow bg-outline-variant/10"></div>
+</div>
+<!-- Contact Card (No Note) -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 hover:shadow-[0_8px_32px_rgba(0,83,135,0.06)] transition-all cursor-pointer group active:bg-surface-container-high" onclick="window.location.href='{{DATA:SCREEN:contact_cathy_dark}}'">
+<div class="w-14 h-14 rounded-full bg-surface-container overflow-hidden grayscale">
+<img alt="Cathy Chen" class="w-full h-full object-cover" data-alt="Minimalist avatar silhouette on grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoIKOq6-FPg3kOvOdyorXgKglBOf_rbJJCeJlGqcU2cpvri-uzJ8LVp3sfbRNsJfkQ7QhjHuulfznCxOhLaUoTx_laNN-h9MVq6LMNJwlRbl8XSM3a9-Mklf-q9KYNx0FChg9aFDoJUASj8WtFBFGmL4fVgtXCAonkNIvF9Z2KW0vt7TTMuwTh69wpgvaViNGUfq6-gKt4gpZ9SopC04gjFifaNDg9rw2oRzb9coBYzIEqKOyKctFEnqqe6mulSsiBhXZO8T3KAJ00"/>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface text-lg">Cathy Chen</h3>
+<span class="font-label text-[10px] text-outline font-bold uppercase tracking-tighter">Mobile</span>
+</div>
+<p class="text-on-surface-variant text-sm">+1 (917) 000-4455</p>
+</div>
+</div>
+<!-- Contact Card -->
+<div class="bg-surface-container-lowest rounded-xl p-4 flex items-center gap-4 hover:shadow-[0_8px_32px_rgba(0,83,135,0.06)] transition-all cursor-pointer relative group active:bg-surface-container-high" onclick="window.location.href='{{DATA:SCREEN:SCREEN_17}}'">
+<div class="relative">
+<div class="w-14 h-14 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="Cooper P" class="w-full h-full object-cover" data-alt="Profile photo of a man in professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX57bb5AQ6RcAtBcmoyVs0F4_O7Yeno6YsOSr584RqqMTQ2FwGW-LL7H6smy0uOca4ok5V-e1vYpR6bMfAOVtk1xpSvQX1mgh5B0UhjlexrGPuWsmS8ur_t84rjJCbEUd8Hb2EcxUbv18hXoSGkH8EWP-l3q8efbsjqRmiCpI6QUi_3O95rRiDclhf6c8rpRc4wmfI1Ncf9bcuXdISPlLQY5Jhqjb71HLIy9RTSacpeHJ4-d6NXSf4DCVQqHiyFDSUtnl0sfqF7PTi"/>
+</div>
+<div class="absolute top-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-surface-container-lowest"></div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface text-lg">Cooper Peterson</h3>
+<span class="font-label text-[10px] text-outline font-bold uppercase tracking-tighter">Personal</span>
+</div>
+<p class="text-on-surface-variant text-sm">+1 (202) 555-0102</p>
+<div class="flex gap-2 mt-2">
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">FAMILY</span>
+<span class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide">REALTOR</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Alphabet Scrubber -->
+<aside class="alphabet-scrubber fixed right-2 top-48 bottom-32 flex flex-col justify-between items-center py-2 px-1 bg-surface-container-lowest/80 backdrop-blur rounded-full shadow-sm z-20">
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-primary hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">A</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">B</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">C</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">D</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">E</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">F</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">G</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">H</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">I</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">J</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">K</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">L</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">M</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/20" href="#">...</a>
+<a class="w-6 h-6 flex items-center justify-center text-[10px] font-black text-on-surface-variant/40 hover:bg-primary-container hover:text-white rounded-full transition-all" href="#">Z</a>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,83,135,0.06)]">
+<!-- Notes Tab -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1 hover:text-blue-600 dark:hover:text-blue-300 Active: scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">description</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Notes</span>
+</a>
+<!-- Contacts Tab (Active) -->
+<a class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-200 rounded-2xl px-5 py-1 Active: scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">contacts</span>
+<span class="font-['Inter'] text-[11px] font-bold uppercase tracking-wider">Contacts</span>
+</a>
+<!-- Call Log Tab -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-5 py-1 hover:text-blue-600 dark:hover:text-blue-300 Active: scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1">call</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-wider">Call Log</span>
+</a>
+</nav>
+<!-- Add Contact Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-[0_8px_32px_rgba(0,83,135,0.25)] flex items-center justify-center z-40 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">person_add</span>
+</button>
+</body></html>

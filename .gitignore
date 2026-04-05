@@ -1,0 +1,77 @@
+# OS Generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Node / Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+
+# Firebase
+firebase-debug.log
+firebase-debug.*.log
+
+# Spec-Kit / Specify Caches
+.specify/extensions/.cache/
+.specify/extensions/.registry/
+.specify/extensions/**/node_modules/
+.specify/extensions/**/dist/
+
+# OpenCode / AI CLI Caches
+.aider.chat.history.md
+.aider.input.history
+
+# IDEs and Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Python / Scripts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio build artifacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Miscellaneous Flutter
+*.class
+*.log
+*.pyc
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/

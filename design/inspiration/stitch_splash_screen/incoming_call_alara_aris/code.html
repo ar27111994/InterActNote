@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Incoming Call - InterActNote</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c0c7d1",
+              "on-primary-container": "#d9e9ff",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary": "#006876",
+              "surface-container": "#eeeeee",
+              "inverse-primary": "#9acbff",
+              "inverse-surface": "#2f3131",
+              "surface-bright": "#f9f9f9",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-dim": "#dadada",
+              "on-secondary-fixed-variant": "#004e59",
+              "on-tertiary-fixed": "#2c1600",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#9acbff",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-fixed-variant": "#693c00",
+              "primary-container": "#1b6ca8",
+              "on-primary-fixed": "#001d34",
+              "on-background": "#1a1c1c",
+              "surface": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "on-surface": "#1a1c1c",
+              "on-tertiary-container": "#ffe3cb",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#ffdcbe",
+              "tertiary-container": "#985900",
+              "error-container": "#ffdad6",
+              "on-secondary-container": "#006573",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "tertiary": "#764400",
+              "on-secondary-fixed": "#001f25",
+              "on-primary-fixed-variant": "#004a78",
+              "background": "#f9f9f9",
+              "secondary-container": "#58e6ff",
+              "surface-container-low": "#f3f3f3",
+              "on-surface-variant": "#414750",
+              "surface-variant": "#e2e2e2",
+              "surface-tint": "#02629e",
+              "secondary-fixed": "#a1efff",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#44d8f1",
+              "tertiary-fixed-dim": "#ffb86f",
+              "outline": "#717881",
+              "primary-fixed": "#cfe5ff",
+              "primary": "#005387"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.bg-blur-container {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuChyEmPe6gN7iS3SKPQL8VctpLF55tew921B1v1KBC_UrbX1M9Vc0pGXwgIdv7Zs14qHAbjYKkjnNIiCCdv0s4a5btPFRGqhN1dgwLZQ420uO6HTsg-o6vflSSvBPUwVLbcP3E3AyosOCKZtatgDAgmAcdXlAoT-1TCOo-LViPtjL4iUcd0l-JtQne5rixN36zAlr6Lgjpp4c_hBN16whAzC-OuxHJsQLTcbeqPsuQJMZswz6-Cw-bSzYR9zQOZ9-wGDMg7pbLCas_N);
+    background-size: cover;
+    background-position: center
+    }
+.backdrop-tint {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 83, 135, 0.85) 100%)
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface overflow-hidden h-screen w-screen flex flex-col">
+<!-- Incoming Call Background Container -->
+<div class="fixed inset-0 z-0 bg-blur-container" data-alt="Portrait of a young professional woman with soft lighting">
+<div class="absolute inset-0 backdrop-blur-3xl backdrop-tint"></div>
+</div>
+<!-- Main Content Canvas -->
+<main class="relative z-10 flex-1 flex flex-col items-center justify-between py-20 px-6">
+<!-- Caller Identity Section -->
+<div class="w-full flex flex-col items-center gap-6">
+<!-- Animated Avatar Aura -->
+<div class="relative">
+<div class="absolute inset-0 bg-secondary-container opacity-20 rounded-full scale-125"></div>
+<div class="h-32 w-32 rounded-full border-2 border-outline-variant/30 p-1 relative z-10">
+<img alt="Alara Aris" class="h-full w-full rounded-full object-cover shadow-2xl" data-alt="Close up professional portrait of Alara Aris" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7Scr8SmzqZUR1RW8GDUHaf8GWFEoBP8owVdNKQTbBC13pFIwkHaukYI6TV52E1BMtGz32MKd3VGTEMdQm8J1apgTKtcJVRPoRwU61IFKfPeUmfnSq-cVsAQNuvn5AO_0vKN74_ZZKlOb1lvZzFIbvtUSQt8baSG_Q-kTpOUl_7qsAkkiLOE4JYGNeOp3sBr5i1xvaFrAF06sjN8FRP901iCSHaePQMVu2GSW1gzG3SBh-Vc9a89ktxgPyAHpTfLCgDP1lkCdLiMav"/>
+</div>
+</div>
+<!-- Identity Typography -->
+<div class="text-center space-y-2">
+<p class="font-label text-secondary-container uppercase tracking-[0.2em] text-[10px] font-bold">Incoming Call</p>
+<h1 class="font-headline text-white text-4xl font-bold tracking-tight">Alara Aris</h1>
+<p class="font-body text-white/70 text-lg">+1 (555) 123-9876</p>
+</div>
+</div>
+<!-- Action & Intelligence Layer -->
+<div class="w-full max-w-md flex flex-col items-center gap-12">
+<!-- InterActNote Intelligence Overlay (Glassmorphism) -->
+<div class="w-full bg-white/10 backdrop-blur-2xl border border-white/10 rounded-full p-2 pr-6 flex items-center gap-4 shadow-2xl">
+<div class="h-10 w-10 bg-primary-container rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+</div>
+<div class="flex-1">
+<p class="text-white/60 font-label text-[10px] uppercase tracking-wider">Nexus Blue Intelligence</p>
+<p class="text-white font-medium text-sm leading-tight">📋 2 Notes available for this contact</p>
+</div>
+<span class="material-symbols-outlined text-white/40 text-sm">chevron_right</span>
+</div>
+<!-- Call Controls -->
+<div class="w-full flex justify-around items-end">
+<!-- Decline Button -->
+<div class="flex flex-col items-center gap-3">
+<button class="h-16 w-16 bg-error rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-3xl">call_end</span>
+</button>
+<span class="font-label text-white/60 text-[11px] font-medium uppercase tracking-widest">Decline</span>
+</div>
+<!-- Accept Button -->
+<div class="flex flex-col items-center gap-3">
+<button class="h-20 w-20 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-[0_0_40px_rgba(16,185,129,0.3)] active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<span class="font-label text-white text-[11px] font-bold uppercase tracking-widest">Accept</span>
+</div>
+<!-- Message Button -->
+<div class="flex flex-col items-center gap-3">
+<button class="h-16 w-16 bg-white/10 border border-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white shadow-lg active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</button>
+<span class="font-label text-white/60 text-[11px] font-medium uppercase tracking-widest">Message</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual Draggable Overlay Hint (Minimized) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-20 w-32">
+<div class="h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
+<div class="h-full w-1/3 bg-white rounded-full"></div>
+</div>
+<p class="text-center text-white/40 font-label text-[9px] mt-2 uppercase tracking-tighter">Swipe up for context</p>
+</div>
+<!-- Background Decoration (Editorial Asymmetry) -->
+<div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+<p class="font-headline text-[12rem] font-extrabold text-white leading-none">AA</p>
+</div>
+</body></html>

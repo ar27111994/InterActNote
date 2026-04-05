@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>S1 Splash</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600&amp;family=Rajdhani:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#58e6ff",
+                        "outline-variant": "#c0c7d1",
+                        "on-primary-fixed": "#001d34",
+                        "on-surface": "#1a1c1c",
+                        "secondary-fixed": "#a1efff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#02629e",
+                        "on-primary-container": "#d9e9ff",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#9acbff",
+                        "secondary-fixed-dim": "#44d8f1",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f3",
+                        "outline": "#717881",
+                        "surface-variant": "#e2e2e2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffe3cb",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#001f25",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "tertiary-fixed": "#ffdcbe",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-fixed": "#2c1600",
+                        "tertiary-container": "#985900",
+                        "surface-container": "#eeeeee",
+                        "surface": "#f9f9f9",
+                        "inverse-on-surface": "#f1f1f1",
+                        "primary-fixed-dim": "#9acbff",
+                        "on-secondary-container": "#006573",
+                        "on-surface-variant": "#414750",
+                        "error": "#ba1a1a",
+                        "primary": "#005387",
+                        "secondary": "#006876",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "tertiary": "#764400",
+                        "primary-container": "#1b6ca8",
+                        "primary-fixed": "#cfe5ff",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "on-primary-fixed-variant": "#004a78",
+                        "background": "#f9f9f9",
+                        "on-background": "#1a1c1c"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "logo": ["Rajdhani"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-splash {
+            background: linear-gradient(180deg, #1B6CA8 0%, #004A78 100%);
+        }
+        .glass-highlight {
+            background: radial-gradient(circle at center, rgba(88, 230, 255, 0.1) 0%, transparent 80%);
+        }
+    </style>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-splash {
+            background: linear-gradient(180deg, #1B6CA8 0%, #004A78 100%);
+        }
+        .glass-highlight {
+            background: radial-gradient(circle at center, rgba(88, 230, 255, 0.1) 0%, transparent 80%);
+        }
+    </style>
+</head>
+<body class="bg-splash font-body text-on-primary antialiased overflow-hidden">
+<!-- Splash Screen Container -->
+<!-- Exclusion Check: Navigation Shell is suppressed for Splash screens as per Semantic Shell Mandate -->
+<main class="relative min-h-screen w-full flex flex-col items-center justify-center p-6">
+<!-- Ambient Light Texture -->
+<div class="absolute inset-0 glass-highlight pointer-events-none"></div>
+<!-- Logo & Branding Cluster -->
+<div class="relative z-10 flex flex-col items-center text-center">
+<!-- Logo Section -->
+<div class="mb-8 relative">
+<!-- Outer Glow -->
+<div class="absolute inset-0 bg-secondary-container opacity-20 blur-3xl rounded-full"></div>
+<!-- Hand holding phone with ribbon concept -->
+<div class="relative w-36 h-36 flex items-center justify-center bg-white/5 backdrop-blur-xl rounded-full border border-white/20 shadow-2xl">
+<span class="material-symbols-outlined text-white text-7xl select-none" data-icon="phone_iphone" style="font-variation-settings: 'FILL' 1;">
+                        phone_iphone
+                    </span>
+<span class="material-symbols-outlined absolute text-white text-5xl translate-x-4 translate-y-2" data-icon="front_hand">
+                        front_hand
+                    </span>
+<span class="material-symbols-outlined absolute text-secondary-container text-4xl -top-2 -right-2 rotate-12" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">
+                        bookmark
+                    </span>
+</div>
+</div>
+<!-- App Name -->
+<h1 class="font-logo font-bold text-5xl md:text-6xl tracking-[0.2em] text-white drop-shadow-lg mb-3">
+                INTERACTNOTE
+            </h1>
+<!-- Tagline -->
+<p class="font-body italic font-medium text-secondary-fixed tracking-widest opacity-95 text-lg">
+                "Always in context"
+            </p>
+</div>
+<!-- Bottom Status Indicators (Minimalist Trust) -->
+<div class="absolute bottom-12 flex flex-col items-center space-y-4">
+<!-- Loading Indicator (Technical precision) -->
+<div class="w-16 h-1.5 bg-white/20 rounded-full overflow-hidden mb-2">
+<div class="w-1/3 h-full bg-secondary-container rounded-full"></div>
+</div>
+<!-- Encryption/Trust Label -->
+<div class="flex items-center gap-2 text-white/60">
+<span class="material-symbols-outlined text-sm" data-icon="lock">lock</span>
+<span class="font-label text-[10px] uppercase tracking-[0.2em]">Secure Relationship Engine</span>
+</div>
+</div>
+<!-- Decorative Asymmetry (Editorial Authority) -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary-container/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-48 -right-48 w-96 h-96 bg-secondary/10 rounded-full blur-3xl"></div>
+</div>
+</main>
+<!-- Visual Anchor: Contextual UI element representation (Abstract) -->
+<div class="fixed inset-0 pointer-events-none opacity-5">
+<div class="absolute top-1/4 left-1/4 w-px h-1/2 bg-white"></div>
+<div class="absolute top-1/4 right-1/4 w-px h-1/2 bg-white"></div>
+<div class="absolute top-1/2 left-1/4 w-1/2 h-px bg-white"></div>
+</div>
+</body></html>

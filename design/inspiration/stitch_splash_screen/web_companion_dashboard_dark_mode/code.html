@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .lined-paper {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.1) 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+        .glass-panel {
+            backdrop-filter: blur(12px);
+            background: rgba(30, 30, 30, 0.6);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "inverse-primary": "#9acbff",
+                "surface-tint": "#02629e",
+                "secondary-fixed": "#a1efff",
+                "surface-variant": "#e2e2e2",
+                "surface-bright": "#f9f9f9",
+                "on-secondary-fixed": "#001f25",
+                "secondary-fixed-dim": "#44d8f1",
+                "on-error": "#ffffff",
+                "surface-container-low": "#1e1e1e",
+                "primary-fixed": "#cfe5ff",
+                "outline-variant": "#c0c7d1",
+                "on-tertiary-container": "#ffe3cb",
+                "secondary-container": "#58e6ff",
+                "primary": "#005387",
+                "on-secondary-fixed-variant": "#004e59",
+                "on-tertiary-fixed-variant": "#693c00",
+                "tertiary-fixed-dim": "#ffb86f",
+                "background": "#121212",
+                "secondary": "#006876",
+                "on-secondary-container": "#006573",
+                "outline": "#717881",
+                "surface-container-highest": "#333333",
+                "surface-container-high": "#2a2a2a",
+                "inverse-on-surface": "#f1f1f1",
+                "surface-dim": "#1a1c1c",
+                "on-surface": "#f9f9f9",
+                "on-primary-container": "#d9e9ff",
+                "inverse-surface": "#f9f9f9",
+                "on-primary-fixed": "#001d34",
+                "on-primary-fixed-variant": "#004a78",
+                "on-tertiary-fixed": "#2c1600",
+                "error": "#ba1a1a",
+                "surface": "#121212",
+                "tertiary": "#764400",
+                "surface-container-lowest": "#1e1e1e",
+                "on-secondary": "#ffffff",
+                "on-background": "#f9f9f9",
+                "tertiary-fixed": "#ffdcbe",
+                "tertiary-container": "#985900",
+                "primary-fixed-dim": "#9acbff",
+                "on-primary": "#ffffff",
+                "surface-container": "#1e1e1e",
+                "primary-container": "#1b6ca8",
+                "on-error-container": "#93000a",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#c0c7d1",
+                "error-container": "#ffdad6"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col py-6 px-4 z-40 h-screen w-64 border-r border-slate-800/50 bg-slate-950 dark:bg-slate-950 shadow-[8px_0_32px_rgba(0,83,135,0.06)]">
+<div class="mb-10 px-4">
+<h1 class="text-2xl font-bold tracking-tighter text-white dark:text-white font-headline">InterActNote</h1>
+<p class="text-xs text-slate-500 font-label tracking-widest uppercase mt-1">The Digital Concierge</p>
+</div>
+<button class="mb-8 mx-2 flex items-center justify-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white py-3 rounded-xl font-headline font-bold text-sm shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+            New Note
+        </button>
+<div class="flex flex-col gap-1 grow">
+<!-- Dashboard (Inactive) -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 transition-colors font-['Space_Grotesk'] tracking-tight text-sm hover:bg-slate-900/80 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Contacts (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-400 bg-blue-900/20 rounded-lg font-bold font-['Space_Grotesk'] tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contacts_product</span>
+<span>Contacts</span>
+</a>
+<!-- Journal -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 transition-colors font-['Space_Grotesk'] tracking-tight text-sm hover:bg-slate-900/80 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Journal</span>
+</a>
+<!-- Analytics -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 transition-colors font-['Space_Grotesk'] tracking-tight text-sm hover:bg-slate-900/80 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span>Analytics</span>
+</a>
+</div>
+<div class="mt-auto border-t border-slate-800/50 pt-6">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 transition-colors font-['Space_Grotesk'] tracking-tight text-sm hover:bg-slate-900/80 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-4">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs border border-white/10">
+                    JD
+                </div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">John Doe</span>
+<span class="text-[10px] text-slate-500 uppercase tracking-tighter">Administrator</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full h-16 sticky top-0 z-30 bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 border-b border-slate-800/40">
+<div class="flex items-center gap-4 bg-slate-900/50 px-4 py-2 rounded-lg border border-slate-800 focus-within:ring-1 ring-blue-500/30 transition-all w-96">
+<span class="material-symbols-outlined text-slate-500 text-lg">search</span>
+<input class="bg-transparent border-none text-sm text-slate-200 focus:ring-0 w-full font-body" placeholder="Search relationships..." type="text"/>
+</div>
+<div class="flex items-center gap-6 font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-2 text-blue-400 bg-blue-400/10 px-3 py-1.5 rounded-full border border-blue-400/20">
+<span class="material-symbols-outlined text-sm">sync</span>
+<span class="text-xs font-bold uppercase tracking-wider">Sync Data</span>
+</div>
+<div class="flex items-center gap-4 text-slate-400">
+<span class="material-symbols-outlined hover:text-blue-300 transition-all cursor-pointer">notifications</span>
+<span class="material-symbols-outlined hover:text-blue-300 transition-all cursor-pointer">help_outline</span>
+</div>
+</div>
+</header>
+<!-- Content Shell -->
+<div class="flex grow h-[calc(100vh-64px)] overflow-hidden">
+<!-- Contact List Column -->
+<aside class="w-80 flex-shrink-0 bg-surface-container-low border-r border-slate-800/20 flex flex-col overflow-y-auto">
+<div class="p-6 border-b border-slate-800/20">
+<h2 class="font-headline text-lg font-bold text-on-surface">Recent Contacts</h2>
+</div>
+<div class="p-2 space-y-1">
+<!-- Contact Item Active -->
+<div class="bg-slate-800/40 p-3 rounded-xl border border-blue-500/20 flex items-center gap-4 cursor-pointer">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover grayscale brightness-110 contrast-125 border-2 border-blue-400" data-alt="Close up portrait of Alara Aris" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE0eVRuRhywoAQredeJ4Ib2ZQdzeODhVUUK_xchIRU85oBgV2bT0hRhY9F5TDO6lCmkRqDw-t3pylup1A_gMyLSSC1PIwLxD1x37D_KeO7NM12lamwRuNCGjR2FYVHrH0R315n7wBJmY0Vbx8i94mEk6djUrb03GNxb4zuHN9O_4bKQtdyDXHnse8swfzPmnv1WSDECKkV02AihiARzc1oxNyfSWeGTGEMbjBteevveue5jOP6akaIVOUb8PwTctUB4yZkdb7ZoPc3"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 border-2 border-slate-900 rounded-full"></div>
+</div>
+<div class="overflow-hidden">
+<h3 class="font-bold text-sm text-on-surface truncate">Alara Aris</h3>
+<p class="text-[10px] text-blue-400 font-label uppercase tracking-widest mt-0.5">Key Relationship</p>
+</div>
+<div class="ml-auto text-blue-400 font-headline font-bold text-xs">94%</div>
+</div>
+<!-- Contact Item -->
+<div class="hover:bg-slate-800/20 p-3 rounded-xl flex items-center gap-4 cursor-pointer transition-colors group">
+<img class="w-12 h-12 rounded-full object-cover grayscale opacity-60 group-hover:opacity-100 transition-opacity" data-alt="Portrait of Marcus Thorne professional male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC04jwM1-4SP0cKkloJ3b6tBrx6ut2dzFO4DyYtA6mgaBEo2VyQ4jF2o1prNkYTw8Pypwwn03SMqLPzBpzL3yDXesl-tGMbPYyCs5jav3O713orTcPLdY4aycIoWv1oR7eGYvQaAmC0XEMh21dy1D7oS6-SYzB5DsddPXW0hiAVeuOCidqsx7zNa6KibfPAixanUtBaDJR5twVej6tyHPNQPZ7cxVT44Gj1vS6mJbUrrPLnufZxBGQL6NDvgaU4WpjbHFipFg3daAxY"/>
+<div class="overflow-hidden">
+<h3 class="font-medium text-sm text-slate-400 group-hover:text-on-surface truncate transition-colors">Marcus Thorne</h3>
+<p class="text-[10px] text-slate-600 font-label uppercase tracking-widest mt-0.5">Director of Product</p>
+</div>
+<div class="ml-auto text-slate-600 group-hover:text-slate-400 font-headline font-bold text-xs">82%</div>
+</div>
+<!-- Contact Item -->
+<div class="hover:bg-slate-800/20 p-3 rounded-xl flex items-center gap-4 cursor-pointer transition-colors group">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-slate-500 font-headline font-bold">ES</div>
+<div class="overflow-hidden">
+<h3 class="font-medium text-sm text-slate-400 group-hover:text-on-surface truncate transition-colors">Elena Soren</h3>
+<p class="text-[10px] text-slate-600 font-label uppercase tracking-widest mt-0.5">External Partner</p>
+</div>
+<div class="ml-auto text-slate-600 group-hover:text-slate-400 font-headline font-bold text-xs">67%</div>
+</div>
+</div>
+</aside>
+<!-- Detailed Profile Section -->
+<section class="flex-grow flex flex-col overflow-y-auto bg-background p-8">
+<!-- Profile Header Card -->
+<div class="flex items-end gap-8 mb-10 relative">
+<div class="relative -mb-2">
+<div class="absolute -inset-1 bg-gradient-to-tr from-secondary to-primary rounded-full blur-sm opacity-50"></div>
+<img class="relative w-32 h-32 rounded-full object-cover border-4 border-slate-900 grayscale brightness-110 contrast-125" data-alt="Large detailed portrait of Alara Aris" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnoblWgV4mwPOvrdX_9KrKc3QSsa_lt40eVbyeZ9bxIdJLS8AquQobClfxbulSIgwZ2rWJYKawmvPrqFoiO-ekUXFJU6gtemOBnhzlWcN3RN0mZ75bZVzeOU4ox5jNWHWpoQH0jdUpeyCNqI9mmlYD13a5t32ohuNoFCwXZshAq9Pqs2BZ90deRdVn-c0zNUME6l_e3x5_KLoQNC6E9nZ8VwosfhTSGaOgRsWwBikyMArKh3OtlZNRmA1X6zprABD_vYtXiC0VnHAP"/>
+</div>
+<div class="flex-grow pb-4">
+<div class="flex items-center gap-4 mb-2">
+<h1 class="text-4xl font-headline font-bold text-white">Alara Aris</h1>
+<span class="px-3 py-1 bg-secondary/20 text-secondary-fixed-dim text-[10px] font-bold uppercase tracking-widest rounded-full border border-secondary/30">Strategic Stakeholder</span>
+</div>
+<div class="flex items-center gap-6 text-slate-400 font-label text-sm">
+<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">location_on</span> San Francisco, CA</div>
+<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">business_center</span> Venture Partner @ Echo Capital</div>
+<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm">schedule</span> Last contact: 2 days ago</div>
+</div>
+</div>
+<div class="pb-4 flex flex-col items-end">
+<div class="text-xs font-label text-slate-500 uppercase tracking-tighter mb-1">Relationship Score</div>
+<div class="text-5xl font-headline font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-secondary-fixed-dim to-primary">94%</div>
+</div>
+</div>
+<!-- Tabs Navigation -->
+<div class="flex gap-8 border-b border-slate-800/40 mb-8 px-2">
+<button class="pb-4 text-blue-400 border-b-2 border-blue-400 font-headline font-bold text-sm transition-all">Notes</button>
+<button class="pb-4 text-slate-500 hover:text-slate-300 font-headline font-medium text-sm transition-all flex items-center gap-2">Recordings <span class="bg-slate-800 px-1.5 py-0.5 rounded text-[10px]">3</span></button>
+<button class="pb-4 text-slate-500 hover:text-slate-300 font-headline font-medium text-sm transition-all">Call History</button>
+<button class="pb-4 text-slate-500 hover:text-slate-300 font-headline font-medium text-sm transition-all flex items-center gap-2">Insights <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span></button>
+</div>
+<!-- Profile Content Grid (Asymmetric) -->
+<div class="grid grid-cols-12 gap-8 grow items-start">
+<!-- Main Notepad Area -->
+<div class="col-span-8 bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden min-h-[500px] border border-slate-800/30 flex flex-col">
+<div class="p-6 bg-slate-900/50 border-b border-slate-800/40 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-500">description</span>
+<span class="font-headline text-sm font-bold text-slate-300 uppercase tracking-widest">Meeting Notes — Oct 24, 2023</span>
+</div>
+<div class="flex gap-4">
+<button class="text-slate-500 hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">share</span></button>
+<button class="text-slate-500 hover:text-white transition-colors"><span class="material-symbols-outlined text-lg">print</span></button>
+</div>
+</div>
+<div class="p-10 grow lined-paper">
+<div class="max-w-none text-on-surface/90 font-body text-lg">
+<p class="mb-4">Discussed the upcoming Q4 allocation strategy. Alara expressed significant interest in the renewable energy sector but remains cautious about vertical integration risks.</p>
+<p class="mb-4">Key takeaways:</p>
+<ul class="list-none space-y-0 pl-4 mb-4">
+<li>— Target ROI for the new fund is 18-22% net.</li>
+<li>— Focused on early-stage infrastructure in Southeast Asia.</li>
+<li>— Needs full brief on the environmental audit process by Tuesday.</li>
+</ul>
+<p class="mb-4">Relationship Note: Mentioned she is taking a short sabbatical in December. Her favorite coffee remains the Ethopian Yirgacheffe medium roast.</p>
+<p class="mb-4 text-secondary/60 italic">— Note generated via InterActVoice Auto-Summary</p>
+</div>
+</div>
+</div>
+<!-- Side Info & Insights -->
+<div class="col-span-4 space-y-8">
+<!-- Insights Card -->
+<div class="bg-gradient-to-br from-slate-900 to-slate-950 p-6 rounded-2xl border border-slate-800 shadow-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-secondary/10 transition-colors"></div>
+<div class="relative">
+<div class="flex items-center gap-2 mb-4 text-secondary">
+<span class="material-symbols-outlined text-lg">auto_awesome</span>
+<h3 class="font-headline font-bold text-xs uppercase tracking-widest">AI Concierge Insights</h3>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-white/5 rounded-xl border border-white/5">
+<p class="text-xs text-slate-300 leading-relaxed font-body">"Alara's tone was 12% more positive during today's call compared to the monthly average."</p>
+</div>
+<div class="space-y-2">
+<p class="text-[10px] text-slate-500 font-label uppercase tracking-tighter">Recommended Action</p>
+<button class="w-full py-2 bg-secondary text-white text-xs font-bold rounded-lg hover:bg-secondary/80 transition-colors">Send Portfolio Update</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Technical Metadata -->
+<div class="bg-surface-container-low p-6 rounded-2xl border border-slate-800/40">
+<h3 class="font-headline font-bold text-xs text-slate-500 uppercase tracking-widest mb-4">Contact Info</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-base">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-label">Work Email</span>
+<span class="text-sm font-medium text-slate-300">alara@echocapital.io</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-base">phone_iphone</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-label">Mobile</span>
+<span class="text-sm font-medium text-slate-300">+1 (555) 902-3481</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-base">language</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 font-label">LinkedIn</span>
+<span class="text-sm font-medium text-blue-400 hover:underline cursor-pointer">/in/alara-aris</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Preview -->
+<div class="rounded-2xl overflow-hidden h-32 relative border border-slate-800/40">
+<img class="w-full h-full object-cover grayscale brightness-50 contrast-150" data-alt="Abstract dark map of San Francisco area" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwDkA1EovEp0wGOEUK8iiUFzm4xkoRmtgSIM7HVTV9pI_nLWpADsgmf3ctwB-W76eGzOeSwoY96IJ75uSVgsMv45v_9IYw-ctcp0k1qUP5M5St6AvEModtM1zSnJOB18vOJag4A4SK0JoHgVWkXd4VFXj7q863ZBC6Se-3wPgcK26aoh7K5F9mQJgjiI-gilt4Zwm_dOf6mydKnIlC9ggGpaxeUv1Aom--LLhYQoEaGvXcu9Uvdp3yEXL78vOfGdTL-1csKE_DBDLL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"></div>
+<div class="absolute bottom-3 left-3 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md px-2 py-1 rounded-md border border-slate-800">
+<span class="material-symbols-outlined text-xs text-secondary">explore</span>
+<span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">SF Office</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Draggable Detail Overlay (Minimized State Indicator) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="glass-panel w-14 h-14 rounded-full shadow-[0_8px_32px_rgba(0,83,135,0.2)] border border-white/10 flex items-center justify-center cursor-pointer hover:scale-110 transition-all duration-300">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">mic</span>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-slate-950"></div>
+</div>
+</div>
+</body></html>

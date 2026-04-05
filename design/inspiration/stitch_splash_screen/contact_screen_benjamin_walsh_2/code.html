@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Screen - Benjamin Walsh</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface-variant": "#414750",
+                        "background": "#f9f9f9",
+                        "on-secondary-fixed": "#001f25",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#a1efff",
+                        "on-primary-fixed-variant": "#004a78",
+                        "on-primary-container": "#d9e9ff",
+                        "inverse-primary": "#9acbff",
+                        "primary-fixed": "#cfe5ff",
+                        "inverse-surface": "#2f3131",
+                        "outline": "#717881",
+                        "tertiary-fixed": "#ffdcbe",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary-container": "#ffe3cb",
+                        "tertiary-fixed-dim": "#ffb86f",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#006876",
+                        "outline-variant": "#c0c7d1",
+                        "on-primary-fixed": "#001d34",
+                        "on-secondary-container": "#006573",
+                        "tertiary-container": "#985900",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1b6ca8",
+                        "surface-dim": "#dadada",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#764400",
+                        "secondary-container": "#58e6ff",
+                        "surface": "#f9f9f9",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f1f1f1",
+                        "primary-fixed-dim": "#9acbff",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-surface": "#1a1c1c",
+                        "on-background": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "surface-bright": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#02629e",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#44d8f1",
+                        "surface-container-low": "#f3f3f3",
+                        "primary": "#005387"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .lined-paper {
+            background-image: linear-gradient(to bottom, transparent 31px, #c0c7d1 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#F9F9F9] dark:bg-[#1A1C1C]">
+<nav class="flex justify-between items-center h-16 px-4 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="text-[#005387] dark:text-[#58E6FF] hover:bg-[#1B6CA8]/10 p-2 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Space_Grotesk'] text-xl font-bold tracking-tight text-[#005387] dark:text-[#58E6FF]">Contact Screen - Benjamin Walsh</h1>
+</div>
+<div class="flex gap-2">
+<button class="text-[#444748] hover:bg-[#1B6CA8]/10 p-2 rounded-full transition-colors"><span class="material-symbols-outlined">star</span></button>
+<button class="text-[#444748] hover:bg-[#1B6CA8]/10 p-2 rounded-full transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</div>
+</nav>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-screen p-6 overflow-y-auto bg-[#F9F9F9] w-80 z-40 border-r border-outline-variant/10">
+<div class="mb-10">
+<span class="text-[#005387] font-['Space_Grotesk'] font-bold text-2xl">InterActNote</span>
+</div>
+<div class="flex items-center gap-4 p-4 mb-8 bg-surface-container-low rounded-xl">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center">
+<img alt="Alex Sterling" class="w-full h-full object-cover" data-alt="Professional profile photo of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChv6M_y8sUN8LWsIDQV-vjBx_nn1S8nveyktsrSgYHhCq8sSW6x_tqZ4L3UUMtvwcMvaiQaEs1G21Lr-xPEgL6Dh4dwXyYL_qfBP9wqf2CQ0WUtfIV4sSTuxWbwT79el3mqZwIk1Zh3OhSPyfWlB1iDBKA-ndySDbtQnDCAnF-tsaVKcUBHkm_zCWcl0NoLcGAdql76peC_ux3GRRCKqJr2MnvfhqFaS_g8o7iDYJuvX8ccNudzZL0hDwcnDH4K7LI3H6MzZvQ3rsN"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Alex Sterling</p>
+<p class="text-xs text-on-surface-variant uppercase tracking-wider">Premium Tier</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#444748] hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>Recent Notes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#444748] hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">star</span>
+<span>Star Relationships</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#444748] hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Drafts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#444748] hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">archive</span>
+<span>Archived</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#444748] hover:bg-surface-container-high rounded-lg transition-transform hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">delete</span>
+<span>Trash</span>
+</a>
+</nav>
+</aside>
+<main class="pt-24 pb-32 lg:pl-80 min-h-screen">
+<div class="max-w-6xl mx-auto px-6">
+<!-- Hero Header Section -->
+<section class="mb-12 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+<div class="flex items-start gap-6">
+<div class="relative">
+<div class="w-32 h-32 rounded-full overflow-hidden border-2 border-outline-variant/20 shadow-xl shadow-primary/5">
+<img alt="Benjamin Walsh" class="w-full h-full object-cover" data-alt="Portrait of Benjamin Walsh professional designer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdUVsSw39FrVGs60XHMHBZNQNGW5CHIXcnnFfZAMvwrlln53jTa8_gYHYx99tMUuZroDdoGs1Ib82pcbx2I77s0P-MVikIsTUI9IRzNqNiTGRRFjkizgX9bimXKqWHzNiIWvXuqG8--gTWdchknVRg4NyA_uxqle4ndyNUGGsR91_QWBwq6E5sG6EkovFHTGqZOI-632vI1GJiHqi887Kf6SKlhHM3WhhgAnwCGIcKbGW-vrC53uK1xE8Zu_YG5LF0bKDYptjazmc0"/>
+</div>
+<div class="absolute bottom-1 right-1 w-8 h-8 bg-secondary rounded-full flex items-center justify-center border-4 border-surface shadow-lg">
+<span class="material-symbols-outlined text-[16px] text-white" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-4xl font-bold text-on-surface tracking-tight mb-1">Benjamin Walsh</h2>
+<p class="text-secondary font-medium text-lg mb-4">Partner, Design</p>
+<div class="flex gap-4">
+<div class="bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="text-[10px] block font-label uppercase tracking-widest text-outline">Notes</span>
+<span class="font-headline text-xl font-bold text-primary">12</span>
+</div>
+<div class="bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="text-[10px] block font-label uppercase tracking-widest text-outline">Recordings</span>
+<span class="font-headline text-xl font-bold text-primary">04</span>
+</div>
+<div class="bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="text-[10px] block font-label uppercase tracking-widest text-outline">Calls</span>
+<span class="font-headline text-xl font-bold text-primary">30</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex flex-wrap gap-3">
+<button class="flex items-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white px-6 py-3 rounded-xl font-medium shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined">call</span>
+<span>Call Now</span>
+</button>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-6 py-3 rounded-xl font-medium hover:bg-secondary/10 transition-all">
+<span class="material-symbols-outlined">mail</span>
+<span>Email</span>
+</button>
+<button class="p-3 bg-surface-container-highest rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</section>
+<!-- Content Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Notes Column -->
+<div class="md:col-span-8 space-y-6">
+<div class="flex justify-between items-center">
+<h3 class="font-headline text-2xl font-bold text-on-surface">Recent Collaborations</h3>
+<button class="text-primary font-medium text-sm flex items-center gap-1 hover:underline">
+                            View All <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<!-- Note Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border-l-4 border-primary shadow-sm group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label text-xs uppercase tracking-widest text-outline">Project Collaboration • Mar 14</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">edit_note</span>
+</div>
+<h4 class="font-headline text-xl font-semibold mb-4 text-on-surface">Q3 Design Sprint Framework</h4>
+<div class="lined-paper text-on-surface-variant text-base">
+                            Benjamin suggested focusing on the high-fidelity handoff process. We need to define clear documentation standards for the new component library. Focus on accessibility and dark mode tokens. Follow-up meeting scheduled for Friday to finalize the design-to-dev pipeline.
+                        </div>
+<div class="mt-6 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold text-outline-variant uppercase">Design Sprint</span>
+<span class="px-3 py-1 bg-surface-container rounded-full text-[10px] font-bold text-outline-variant uppercase">Documentation</span>
+</div>
+</div>
+<!-- Note Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-8 border-l-4 border-secondary shadow-sm group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-6">
+<span class="font-label text-xs uppercase tracking-widest text-outline">Internal Feedback • Feb 28</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors">mic</span>
+</div>
+<h4 class="font-headline text-xl font-semibold mb-4 text-on-surface">User Research Synthesis</h4>
+<div class="lined-paper text-on-surface-variant text-base">
+                            The stakeholder feedback session highlighted a need for more intuitive navigation. Benjamin proposed a "Digital Concierge" metaphor. Need to investigate motion design opportunities to guide user attention during complex workflows. 
+                        </div>
+</div>
+</div>
+<!-- Sidebar Data Column -->
+<div class="md:col-span-4 space-y-6">
+<!-- Call History Card -->
+<div class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-headline text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                            Interaction History
+                        </h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg">call_made</span>
+</div>
+<div>
+<p class="text-sm font-medium">Outgoing Call</p>
+<p class="text-[10px] text-outline">Today, 10:45 AM</p>
+</div>
+</div>
+<span class="text-xs font-label text-outline">12m 40s</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-lg">call_missed</span>
+</div>
+<div>
+<p class="text-sm font-medium">Missed Call</p>
+<p class="text-[10px] text-outline">Yesterday, 4:12 PM</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-lg">call_received</span>
+</div>
+<div>
+<p class="text-sm font-medium">Incoming Call</p>
+<p class="text-[10px] text-outline">March 12, 1:00 PM</p>
+</div>
+</div>
+<span class="text-xs font-label text-outline">45m 02s</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 rounded-lg bg-surface-container-high text-on-surface-variant text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                            View Log
+                        </button>
+</div>
+<!-- Recordings Card -->
+<div class="glass-card rounded-xl p-6 border border-white/20 shadow-2xl shadow-primary/5">
+<h3 class="font-headline text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">graphic_eq</span>
+                            Recordings
+                        </h3>
+<div class="space-y-3">
+<div class="p-3 bg-white/50 rounded-lg border border-outline-variant/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-medium">Sprint Kickoff.mp3</span>
+<span class="text-[10px] text-outline uppercase tracking-tighter">04:22</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-1/3"></div>
+</div>
+</div>
+<div class="p-3 bg-white/50 rounded-lg border border-outline-variant/5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-medium">Briefing.wav</span>
+<span class="text-[10px] text-outline uppercase tracking-tighter">12:15</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 rounded-full bg-primary text-white shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-2xl">add_notes</span>
+</button>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe bg-surface-container-lowest border-t border-outline-variant/10 z-50">
+<a class="flex flex-col items-center justify-center text-[#444748] px-5 py-1" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Notes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#58E6FF]/20 text-[#006876] rounded-xl px-5 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#444748] px-5 py-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#444748] px-5 py-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</body></html>

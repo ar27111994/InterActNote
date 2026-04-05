@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote | Recording Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-tertiary": "#ffffff",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#44d8f1",
+                "surface-container-highest": "#333333",
+                "secondary-fixed": "#a1efff",
+                "outline": "#717881",
+                "surface-bright": "#242424",
+                "tertiary": "#764400",
+                "on-tertiary-fixed": "#2c1600",
+                "background": "#121212",
+                "on-primary-fixed": "#001d34",
+                "surface-dim": "#1a1a1a",
+                "on-primary-container": "#d9e9ff",
+                "tertiary-fixed-dim": "#ffb86f",
+                "surface-tint": "#02629e",
+                "primary": "#005387",
+                "on-secondary-fixed-variant": "#004e59",
+                "surface-variant": "#2c2c2c",
+                "surface": "#121212",
+                "on-surface": "#f1f1f1",
+                "tertiary-fixed": "#ffdcbe",
+                "secondary": "#006876",
+                "primary-fixed-dim": "#9acbff",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#001f25",
+                "error": "#ba1a1a",
+                "secondary-container": "#58e6ff",
+                "outline-variant": "#444444",
+                "surface-container-lowest": "#1e1e1e",
+                "surface-container-low": "#161616",
+                "on-tertiary-fixed-variant": "#693c00",
+                "on-secondary-container": "#006573",
+                "inverse-primary": "#9acbff",
+                "on-surface-variant": "#c0c7d1",
+                "tertiary-container": "#985900",
+                "on-secondary": "#ffffff",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "surface-container-high": "#282828",
+                "surface-container": "#222222",
+                "primary-fixed": "#cfe5ff",
+                "on-background": "#f1f1f1",
+                "primary-container": "#1b6ca8",
+                "on-primary-fixed-variant": "#004a78",
+                "inverse-on-surface": "#121212",
+                "on-tertiary-container": "#ffe3cb",
+                "inverse-surface": "#f1f1f1"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .notepad-lines {
+            background-image: linear-gradient(to bottom, transparent 31px, rgba(192, 199, 209, 0.1) 31px);
+            background-size: 100% 32px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation Rail (Left Pane) -->
+<!-- Logic: SideNavBar from JSON. Active Tab: Recording -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-50 dark:bg-slate-900 h-screen w-64 border-r-0 shadow-none z-50">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline font-bold text-lg">
+                        IN
+                    </div>
+<div>
+<h1 class="text-xl font-bold tracking-tighter text-sky-800 dark:text-sky-300 font-headline">InterActNote</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-medium">The Digital Concierge</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Account -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 font-space-grotesk font-medium tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Account</span>
+</a>
+<!-- Popup -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 font-space-grotesk font-medium tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="eject">eject</span>
+<span>Popup</span>
+</a>
+<!-- Recording (ACTIVE) -->
+<a class="flex items-center gap-3 px-4 py-3 text-sky-700 dark:text-sky-300 bg-sky-100/50 dark:bg-sky-900/30 rounded-r-full font-bold font-space-grotesk tracking-tight text-sm transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mic" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span>Recording</span>
+</a>
+<!-- Sync -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 font-space-grotesk font-medium tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+<span>Sync</span>
+</a>
+<!-- About -->
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 font-space-grotesk font-medium tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span>About</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-headline font-bold text-sm shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+                    New Note
+                </button>
+</div>
+</aside>
+<!-- Right Pane: Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col h-full bg-background relative overflow-y-auto">
+<!-- TopAppBar from JSON -->
+<header class="w-full h-16 sticky top-0 flex items-center justify-between px-8 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800/50 z-40 transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-4">
+<h2 class="font-space-grotesk text-lg font-bold text-sky-700 dark:text-sky-400">Settings</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Search parameters..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-300 transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-slate-400 dark:text-slate-500 hover:text-sky-600 dark:hover:text-sky-300 transition-all">
+<span class="material-symbols-outlined" data-icon="settings_brightness">settings_brightness</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Recording Details Detail View -->
+<div class="max-w-4xl w-full mx-auto px-10 py-12">
+<div class="flex flex-col gap-8">
+<!-- Header Section -->
+<div class="flex flex-col gap-2">
+<span class="text-[10px] uppercase tracking-[0.2em] font-bold text-secondary font-label">Configuration Panel</span>
+<h3 class="font-headline text-4xl font-bold tracking-tight text-on-surface">Call Recording</h3>
+<p class="text-on-surface-variant max-w-xl">Configure high-fidelity audio capture and automated archival for your incoming and outgoing communications.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+<!-- Primary Toggle: Auto-record (Disabled) -->
+<div class="md:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-sm relative overflow-hidden group border border-transparent hover:border-outline-variant/20 transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-10 -mt-10 group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex flex-col gap-1">
+<h4 class="font-headline text-xl font-bold text-on-surface">Auto-record all calls</h4>
+<p class="text-sm text-on-surface-variant max-w-xs">Every connection will be automatically captured to your local storage.</p>
+</div>
+<button class="w-14 h-8 bg-surface-container-highest rounded-full flex items-center px-1 cursor-not-allowed opacity-60">
+<div class="w-6 h-6 bg-outline-variant rounded-full shadow-md"></div>
+</button>
+</div>
+<div class="mt-6 flex gap-2">
+<span class="px-2 py-1 bg-error/10 text-error text-[10px] font-bold uppercase tracking-wider rounded">Disabled</span>
+<span class="px-2 py-1 bg-surface-container-low text-on-surface-variant text-[10px] font-bold uppercase tracking-wider rounded">Manual Trigger Active</span>
+</div>
+</div>
+<!-- Info: Storage Usage -->
+<div class="md:col-span-2 bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between border border-transparent hover:border-secondary-container/30 transition-all">
+<div class="flex flex-col gap-4">
+<span class="material-symbols-outlined text-secondary" data-icon="database">database</span>
+<div>
+<p class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Storage Usage</p>
+<p class="font-headline text-2xl font-bold mt-1">450MB <span class="text-sm font-normal text-on-surface-variant">/ 1GB</span></p>
+</div>
+<!-- Progress bar -->
+<div class="w-full h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[45%] rounded-full shadow-[0_0_8px_rgba(0,188,212,0.4)]"></div>
+</div>
+</div>
+<p class="text-[11px] text-secondary font-medium mt-4">Spark Plan Active</p>
+</div>
+<!-- Dropdown: Recording Quality -->
+<div class="md:col-span-3 bg-surface-container-lowest p-6 rounded-xl flex flex-col gap-4 border border-transparent">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="high_quality">high_quality</span>
+</div>
+<div class="flex flex-col">
+<label class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Recording Quality</label>
+<div class="relative mt-1 group">
+<select class="appearance-none bg-transparent border-none p-0 pr-8 font-headline text-lg font-bold text-on-surface focus:ring-0 cursor-pointer w-full">
+<option>High - 256kbps</option>
+<option>Medium - 128kbps</option>
+<option>Low - 64kbps</option>
+</select>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant italic">Optimized for voice clarity and transcript accuracy.</p>
+</div>
+<!-- Toggle: Speakerphone Fallback (Enabled) -->
+<div class="md:col-span-3 bg-secondary-container/5 p-6 rounded-xl border border-secondary-container/20 flex items-center justify-between group hover:bg-secondary-container/10 transition-colors">
+<div class="flex flex-col gap-1">
+<h4 class="font-headline font-bold text-on-surface">Speakerphone fallback</h4>
+<p class="text-xs text-on-surface-variant">Switch to speaker when proximity sensor is clear.</p>
+</div>
+<button class="w-14 h-8 bg-secondary rounded-full flex items-center justify-end px-1 shadow-inner">
+<div class="w-6 h-6 bg-white rounded-full shadow-lg"></div>
+</button>
+</div>
+<!-- Button: Manage Recordings -->
+<div class="md:col-span-6 mt-4">
+<button class="w-full md:w-auto px-8 py-4 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-xl font-headline font-bold flex items-center justify-center gap-3 transition-all active:scale-[0.99]">
+<span class="material-symbols-outlined" data-icon="folder_managed">folder_managed</span>
+                                Manage All Recordings
+                            </button>
+</div>
+</div>
+<!-- Editorial Notepad Section (Visual Texture) -->
+<div class="mt-12 pt-12 border-t border-outline-variant/10">
+<div class="flex flex-col gap-6">
+<h4 class="font-headline text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="edit_note">edit_note</span>
+                                Implementation Notes
+                            </h4>
+<div class="notepad-lines p-8 bg-surface-container-low/50 rounded-xl min-h-[200px] text-on-surface-variant leading-[32px] font-body">
+<p>Recordings are stored with AES-256 encryption at rest.</p>
+<p>Metadata includes GPS coordinates (if permitted) and caller ID mapping.</p>
+<p>Automatic sync to "The Digital Concierge" cloud occurs over Wi-Fi only.</p>
+<p>Missing transcript segments can be manually re-processed from raw audio.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Draggable Overlay Card (Design System Component) -->
+<div class="fixed bottom-8 right-8 w-80 bg-surface-container-lowest/80 backdrop-blur-xl border border-outline-variant/10 rounded-xl shadow-[0_8px_32px_rgba(0,83,135,0.06)] p-6 z-50">
+<div class="flex justify-center mb-4">
+<div class="w-8 h-1 bg-outline-variant/30 rounded-full"></div>
+</div>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full border border-outline-variant/20 flex items-center justify-center bg-secondary/10">
+<span class="material-symbols-outlined text-secondary" data-icon="support_agent">support_agent</span>
+</div>
+<div>
+<p class="font-bold text-sm">Concierge Active</p>
+<p class="text-xs text-on-surface-variant">System Monitoring...</p>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">
+<span>CPU Load</span>
+<span class="text-secondary">Normal</span>
+</div>
+<div class="w-full h-1 bg-background rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/4"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

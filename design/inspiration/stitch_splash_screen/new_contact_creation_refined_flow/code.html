@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>InterActNote - New Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "outline-variant": "#c0c7d1",
+                "surface": "#f9f9f9",
+                "on-secondary-fixed-variant": "#004e59",
+                "on-primary": "#ffffff",
+                "primary-container": "#1b6ca8",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed": "#a1efff",
+                "tertiary-fixed-dim": "#ffb86f",
+                "secondary-container": "#58e6ff",
+                "on-error": "#ffffff",
+                "on-secondary-container": "#006573",
+                "inverse-primary": "#9acbff",
+                "on-secondary": "#ffffff",
+                "on-background": "#1a1c1c",
+                "surface-container-highest": "#e2e2e2",
+                "surface-variant": "#e2e2e2",
+                "secondary-fixed-dim": "#44d8f1",
+                "tertiary": "#764400",
+                "on-tertiary-fixed": "#2c1600",
+                "on-primary-container": "#d9e9ff",
+                "on-primary-fixed-variant": "#004a78",
+                "surface-bright": "#f9f9f9",
+                "surface-container-low": "#f3f3f3",
+                "on-secondary-fixed": "#001f25",
+                "primary-fixed": "#cfe5ff",
+                "on-surface": "#1a1c1c",
+                "inverse-on-surface": "#f1f1f1",
+                "tertiary-fixed": "#ffdcbe",
+                "inverse-surface": "#2f3131",
+                "outline": "#717881",
+                "error": "#ba1a1a",
+                "background": "#f9f9f9",
+                "surface-dim": "#dadada",
+                "on-surface-variant": "#414750",
+                "on-error-container": "#93000a",
+                "primary-fixed-dim": "#9acbff",
+                "primary": "#005387",
+                "surface-container-high": "#e8e8e8",
+                "on-tertiary-container": "#ffe3cb",
+                "secondary": "#006876",
+                "surface-tint": "#02629e",
+                "tertiary-container": "#985900",
+                "surface-container-lowest": "#ffffff",
+                "on-primary-fixed": "#001d34",
+                "error-container": "#ffdad6",
+                "surface-container": "#eeeeee",
+                "on-tertiary-fixed-variant": "#693c00"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .notepad-lines {
+            background-image: linear-gradient(rgba(192, 199, 209, 0.15) 1px, transparent 1px);
+            background-size: 100% 2.5rem;
+        }
+        
+        /* Floating label logic for inputs */
+        .floating-label-group:focus-within label,
+        .floating-label-group input:not(:placeholder-shown) + label {
+            transform: translateY(-1.25rem) scale(0.85);
+            color: #005387;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen">
+<!-- TopAppBar Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-surface/80 backdrop-blur-md dark:bg-slate-900/80">
+<button class="text-blue-800 dark:text-blue-400 font-medium transition-colors hover:bg-blue-50 dark:hover:bg-blue-900/30 px-3 py-1 rounded-lg active:scale-95 duration-200">
+            Cancel
+        </button>
+<h1 class="font-headline font-bold text-lg dark:text-white">New Contact</h1>
+<div class="relative">
+<button class="text-blue-800 dark:text-blue-400 font-bold transition-all hover:bg-blue-50 dark:hover:bg-blue-900/30 px-3 py-1 rounded-lg active:scale-95 duration-200 flex items-center gap-2" id="saveBtn" onclick="simulateSave()">
+<span id="saveText">Save</span>
+<span class="hidden animate-spin h-4 w-4 border-2 border-blue-800 border-t-transparent rounded-full" id="saveSpinner"></span>
+<span class="hidden material-symbols-outlined text-green-600 scale-0 transition-transform duration-300" id="saveCheck">check_circle</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-4 max-w-2xl mx-auto space-y-12">
+<!-- Profile Photo Section: Editorial Asymmetry -->
+<section class="relative flex justify-center">
+<div class="relative group">
+<div class="w-32 h-32 rounded-full overflow-hidden bg-surface-container-high border-2 border-outline-variant/20 shadow-sm flex items-center justify-center relative z-10">
+<span class="material-symbols-outlined text-outline text-5xl">person</span>
+<img alt="High-end professional business portrait profile placeholder" class="hidden w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk_U9l3buN9qTpLLg__HplSARUBCLaimOoD6iDGCHPfqn6gT6_9_A81f3z2yjxc9whDZ2Bl81ObZ9UQXa3AVx00RY9DH51K5kn7kbY0QHK3c0H0qtxnV8jgu4y2Z0zwE6wCCo-F6NRCqfY3g7EbZNQIfG2MWseAPE6yQPxqMnxyUyhTsGHioCEfgLVk65Z9TIxdyPcf4Arh5ai_Tcf0Sp27Q3G-AtSVTTd1J_BbMPEBIUI8alDMxq-zeBC-OeqzLzMeHV2nQAE_SBn"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition-transform z-20">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</button>
+<div class="absolute -top-4 -left-4 w-40 h-40 border border-primary/10 rounded-full -z-0"></div>
+</div>
+</section>
+<!-- Form Layout -->
+<form class="space-y-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+<!-- Full Name -->
+<div class="relative floating-label-group">
+<div class="flex items-center border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+<span class="material-symbols-outlined text-outline-variant mr-3 text-lg">badge</span>
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-headline font-medium placeholder:text-transparent" id="fullName" placeholder="Full Name" type="text" value=""/>
+<label class="absolute left-8 top-2 font-headline text-outline transition-all pointer-events-none origin-left" for="fullName">Full Name</label>
+</div>
+</div>
+<!-- Company -->
+<div class="relative floating-label-group">
+<div class="flex items-center border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+<span class="material-symbols-outlined text-outline-variant mr-3 text-lg">corporate_fare</span>
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-headline font-medium placeholder:text-transparent" id="company" placeholder="Company" type="text"/>
+<label class="absolute left-8 top-2 font-headline text-outline transition-all pointer-events-none origin-left" for="company">Company</label>
+</div>
+</div>
+<!-- Phone Number -->
+<div class="relative floating-label-group">
+<div class="flex items-center border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+<span class="material-symbols-outlined text-outline-variant mr-3 text-lg">call</span>
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-headline font-medium placeholder:text-transparent" id="phone" placeholder="Phone Number" type="tel"/>
+<label class="absolute left-8 top-2 font-headline text-outline transition-all pointer-events-none origin-left" for="phone">Phone Number</label>
+</div>
+</div>
+<!-- Email -->
+<div class="relative floating-label-group">
+<div class="flex items-center border-b-2 border-outline-variant/30 focus-within:border-primary transition-colors py-2">
+<span class="material-symbols-outlined text-outline-variant mr-3 text-lg">mail</span>
+<input class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-headline font-medium placeholder:text-transparent" id="email" placeholder="Email Address" type="email"/>
+<label class="absolute left-8 top-2 font-headline text-outline transition-all pointer-events-none origin-left" for="email">Email Address</label>
+</div>
+</div>
+</div>
+<!-- Tags Section -->
+<section class="space-y-4 pt-4">
+<h3 class="font-headline text-xs font-bold text-primary uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">label</span>
+                    Relationship Tags
+                </h3>
+<div class="flex flex-wrap gap-2 items-center">
+<button class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-medium text-xs border border-secondary/10 hover:bg-secondary-container/80 transition-colors" type="button">VIP</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-xs hover:bg-secondary-container/30 transition-colors" type="button">Client</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-xs hover:bg-secondary-container/30 transition-colors" type="button">Design</button>
+<div class="relative inline-block">
+<button class="px-4 py-1.5 rounded-full border border-dashed border-outline-variant text-outline flex items-center gap-1 text-xs hover:border-primary hover:text-primary transition-all active:scale-95 bg-white/50" id="addTagBtn" onclick="toggleTagMenu()" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span>
+                            New Tag
+                        </button>
+<!-- Tag Suggestions Menu -->
+<div class="hidden absolute left-0 top-full mt-2 w-40 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-outline-variant/20 py-2 z-30 animate-in fade-in slide-in-from-top-2 duration-200" id="tagMenu">
+<div class="px-3 py-1 text-[10px] font-bold text-outline-variant uppercase tracking-widest border-b border-outline-variant/10 mb-1">Common</div>
+<button class="w-full text-left px-4 py-2 text-xs hover:bg-primary/10 transition-colors" type="button">Lead</button>
+<button class="w-full text-left px-4 py-2 text-xs hover:bg-primary/10 transition-colors" type="button">Family</button>
+<button class="w-full text-left px-4 py-2 text-xs hover:bg-primary/10 transition-colors" type="button">Work</button>
+<div class="px-2 pt-2 border-t border-outline-variant/10 mt-1">
+<input class="w-full text-xs bg-surface-container border-none rounded-lg p-2 focus:ring-1 focus:ring-primary h-8" placeholder="Custom..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Relationship Context: Lined Notepad Editor -->
+<section class="pt-6 space-y-3">
+<label class="block font-headline text-xs font-bold text-primary uppercase tracking-widest">Meeting Notes &amp; Context</label>
+<div class="relative rounded-xl overflow-hidden border border-outline-variant/10 shadow-sm group transition-shadow hover:shadow-md">
+<textarea class="w-full p-8 notepad-lines bg-white border-0 focus:ring-0 text-on-surface font-body leading-[2.5rem] placeholder:text-outline-variant/40 resize-none min-h-[300px]" placeholder="Start typing editorial notes about this contact context, meeting specifics, or project syncs..."></textarea>
+<div class="absolute bottom-4 right-6 text-[10px] font-headline font-bold text-primary/40 uppercase tracking-[0.2em] pointer-events-none">Nexus Blue • InterActNote</div>
+</div>
+</section>
+</form>
+<!-- Bento Grid Feature Card: Metadata -->
+<div class="grid grid-cols-3 gap-4">
+<div class="col-span-2 bg-gradient-to-br from-primary to-primary-container p-6 rounded-3xl text-on-primary flex flex-col justify-between shadow-lg h-32">
+<span class="material-symbols-outlined text-2xl opacity-50">auto_awesome</span>
+<div>
+<h4 class="font-headline font-bold text-base leading-tight">Smart Follow-up</h4>
+<p class="text-[9px] font-label uppercase tracking-widest opacity-80 mt-0.5">AI Interaction Engine</p>
+</div>
+</div>
+<div class="col-span-1 bg-secondary-container p-6 rounded-3xl text-on-secondary-container flex flex-col items-center justify-center h-32">
+<div class="font-headline font-bold text-2xl tracking-tighter">72h</div>
+<div class="text-[8px] font-label uppercase tracking-widest opacity-70">Target</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/90 backdrop-blur-md dark:bg-slate-950/90 shadow-[0_-4px_24px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<div class="flex flex-col items-center justify-center bg-cyan-100 dark:bg-cyan-900/40 text-cyan-900 dark:text-cyan-100 rounded-2xl px-5 py-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contacts</span>
+<span class="font-inter text-[10px] font-semibold tracking-wide mt-0.5">Contacts</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined">history</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-0.5">Recents</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-0.5">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:text-blue-600 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-0.5">Settings</span>
+</div>
+</footer>
+<!-- Scripts for simulation -->
+<script>
+        function toggleTagMenu() {
+            const menu = document.getElementById('tagMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close tag menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const btn = document.getElementById('addTagBtn');
+            const menu = document.getElementById('tagMenu');
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function simulateSave() {
+            const btn = document.getElementById('saveBtn');
+            const text = document.getElementById('saveText');
+            const spinner = document.getElementById('saveSpinner');
+            const check = document.getElementById('saveCheck');
+
+            // Start Loading
+            text.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Success State
+                spinner.classList.add('hidden');
+                check.classList.remove('hidden');
+                setTimeout(() => check.classList.replace('scale-0', 'scale-100'), 50);
+                
+                // Revert after 2 seconds
+                setTimeout(() => {
+                    check.classList.replace('scale-100', 'scale-0');
+                    setTimeout(() => {
+                        check.classList.add('hidden');
+                        text.classList.remove('hidden');
+                        btn.disabled = false;
+                    }, 300);
+                }, 2000);
+            }, 1200);
+        }
+    </script>
+</body></html>
