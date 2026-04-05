@@ -75,3 +75,6 @@ app.*.map.json
 .svn/
 .swiftpm/
 migrate_working_dir/
+
+# Chat exports (may contain secrets)
+docs/Brainstorming and Research.json
