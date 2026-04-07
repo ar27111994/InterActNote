@@ -1,28 +1,6 @@
 {
   "schema_version": "1.0",
   "extensions": {
-    "v-model": {
-      "version": "0.4.0",
-      "source": "local",
-      "manifest_hash": "sha256:e5ccf200a7438e52c408fe6ec02606627de2311089f932dcd17b3760c46d29ea",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "opencode": [
-          "speckit.v-model.requirements",
-          "speckit.v-model.acceptance",
-          "speckit.v-model.system-design",
-          "speckit.v-model.system-test",
-          "speckit.v-model.architecture-design",
-          "speckit.v-model.integration-test",
-          "speckit.v-model.module-design",
-          "speckit.v-model.unit-test",
-          "speckit.v-model.trace"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-04-04T15:40:05.617397+00:00"
-    },
     "verify": {
       "version": "1.0.3",
       "source": "local",
@@ -139,6 +117,49 @@
       },
       "registered_skills": [],
       "installed_at": "2026-04-04T17:02:22.906575+00:00"
+    },
+    "v-model": {
+      "version": "0.4.0",
+      "source": "local",
+      "manifest_hash": "sha256:a880b7dddce2d7bf3b626ee06113f3796b2c992275d107b94d1397df2ddf8eae",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "agy": [
+          "speckit.v-model.requirements",
+          "speckit.v-model.acceptance",
+          "speckit.v-model.system-design",
+          "speckit.v-model.system-test",
+          "speckit.v-model.architecture-design",
+          "speckit.v-model.integration-test",
+          "speckit.v-model.module-design",
+          "speckit.v-model.unit-test",
+          "speckit.v-model.hazard-analysis",
+          "speckit.v-model.impact-analysis",
+          "speckit.v-model.peer-review",
+          "speckit.v-model.test-results",
+          "speckit.v-model.audit-report",
+          "speckit.v-model.trace"
+        ],
+        "opencode": [
+          "speckit.v-model.requirements",
+          "speckit.v-model.acceptance",
+          "speckit.v-model.system-design",
+          "speckit.v-model.system-test",
+          "speckit.v-model.architecture-design",
+          "speckit.v-model.integration-test",
+          "speckit.v-model.module-design",
+          "speckit.v-model.unit-test",
+          "speckit.v-model.hazard-analysis",
+          "speckit.v-model.impact-analysis",
+          "speckit.v-model.peer-review",
+          "speckit.v-model.test-results",
+          "speckit.v-model.audit-report",
+          "speckit.v-model.trace"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-04-06T16:40:33.634369+00:00"
     }
   }
 }

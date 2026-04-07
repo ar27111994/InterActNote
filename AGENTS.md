@@ -300,7 +300,10 @@ fix/<short-description>
 
 ## Session Hygiene Rules
 
-For any multi-step task (>3 steps or >5 file reads):
+- At the start of each new opencode session, ask `memory` MCP for the current phase, last completed task, and any open blockers before running any commands
+- At the end of each session, store to `memory` MCP: phase completed, tasks done, files created, any deviations from spec
+- Run `/speckit.status` at the start of each session to verify the workflow state matches what `memory` MCP reports
+- For any multi-step task (>3 steps or >5 file reads):
 
 1. ALWAYS write .opencode/task-state.md at the start with the full step list
 2. Update task-state.md after EVERY completed step (not just at the end)

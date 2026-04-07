@@ -2031,8 +2031,25 @@ Canonical-Driven Development enforcement — validates that all spec decisions a
 
 #### Test Spec Generation (run once, after `/speckit.tasks`)
 
+Use this sequence once for each spec:
+
 ```markdown
-/speckit.v-model
+/speckit.v-model.requirements
+/speckit.v-model.acceptance
+/speckit.v-model.trace
+
+/speckit.v-model.system-design
+/speckit.v-model.system-test
+/speckit.v-model.hazard-analysis # strongly recommended for this repo
+/speckit.v-model.trace
+
+/speckit.v-model.architecture-design
+/speckit.v-model.integration-test
+/speckit.v-model.trace
+
+/speckit.v-model.module-design
+/speckit.v-model.unit-test
+/speckit.v-model.trace
 ```
 
 Generates paired test specs for every dev spec task. Critical for this project — overlay, call detection, and phone normalisation are hard to test without upfront test design. Run this immediately after `/speckit.tasks`, before any implementation begins.

@@ -10,3 +10,11 @@ hooks:
     prompt: Generate a learning guide from this implementation?
     description: ''
     condition: null
+  after_tasks:
+  - extension: v-model
+    command: speckit.v-model.trace
+    enabled: true
+    optional: true
+    prompt: Run traceability matrix to validate requirement coverage?
+    description: Builds the traceability matrix after tasks are generated
+    condition: null
